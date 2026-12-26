@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>CadenceLearn | Live education platform in Laravel</title>
+<meta name="description" content="A live teaching platform you can try: two-way booking calendar, self-hosted BigBlueButton classrooms, pattern SMS, protected course files, and an exact wallet. With tested Laravel code.">
+<link rel="canonical" href="https://adelehshafi.github.io/cadencelearn/">
+<link rel="alternate" hreflang="en" href="https://adelehshafi.github.io/cadencelearn/">
+<link rel="alternate" hreflang="fa" href="https://adelehshafi.github.io/cadencelearn/?lang=fa">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CadenceLearn | Live education platform in Laravel">
+<meta property="og:description" content="Booking calendar, self-hosted live classrooms, pattern SMS, protected files, and an exact wallet. Demo and tested Laravel code.">
+<meta property="og:url" content="https://adelehshafi.github.io/cadencelearn/">
+<meta property="og:image" content="https://adelehshafi.github.io/cadencelearn/docs/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FAF9F6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F5C52'/%3E%3Cpath d='M8 19v-6M13 23V9M18 20v-8M23 17.500v-3' stroke='%23FAF9F6' stroke-width='2.600' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CadenceLearn","applicationCategory":"EducationalApplication","operatingSystem":"Any","description":"Demo of a live education platform with a tested Laravel back end.","url":"https://adelehshafi.github.io/cadencelearn/","inLanguage":["en","fa"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Mohammad Rahimi","url":"https://adelehshafi.github.io/"}}</script>
+<script>try{const p=JSON.parse(localStorage.getItem("cadencelearn.prefs")||"{}"),q=new URLSearchParams(location.search).get("lang"),l=q==="fa"||q==="en"?q:p.lang==="fa"?"fa":"en",d=document.documentElement;d.lang=l;d.dir=l==="fa"?"rtl":"ltr";d.dataset.theme=p.theme==="dark"?"dark":"light"}catch{}</script>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url(fonts/PlusJakartaSans.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Vazirmatn";src:url(fonts/Vazirmatn.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC,U+2010-2011}
+@font-face{font-family:"JetBrains Mono";src:url(fonts/JetBrainsMono.woff2) format("woff2");font-weight:100 800;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(fonts/InstrumentSerif.woff2) format("woff2");font-display:swap}
+:root{--bg:#FAF9F6;--card:#FFF;--sunk:#F2F0EA;--ink:#14181F;--mute:#5A6472;--line:#E6E4DE;--line2:#CFCBC0;--teal:#0F5C52;--teal-ink:#0F5C52;--on:#FFF;--wash:#E7F0EC;--brass:#B8822E;--brass-ink:#835711;--brass-wash:#F8EFDD;--ok:#17694A;--ok-wash:#E3F2EA;--bad:#A62B2B;--bad-wash:#FAE8E6;--code:#10181E;--code-ink:#DCE5EA;--shadow:0 1px 2px #14181f0a,0 10px 28px -18px #14181f2e;--sans:"Plus Jakarta Sans","Vazirmatn",system-ui,"Segoe UI",sans-serif;--serif:"Instrument Serif",Georgia,serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;--ease:cubic-bezier(.2,.7,.2,1);color-scheme:light}
+html[data-theme=dark]{--bg:#0F1419;--card:#161D24;--sunk:#1C252E;--ink:#ECEFF4;--mute:#A3AFBC;--line:#26313D;--line2:#3B4958;--teal:#3EB39E;--teal-ink:#56C6B2;--on:#07211C;--wash:#15302D;--brass:#D9A44B;--brass-ink:#E3B565;--brass-wash:#2D2618;--ok:#5CC596;--ok-wash:#14302A;--bad:#F0908A;--bad-wash:#371F21;--code:#0A0F13;--shadow:0 1px 2px #0006;color-scheme:dark}
+html[lang=fa]{--sans:"Vazirmatn","Plus Jakarta Sans",Tahoma,sans-serif;--serif:"Vazirmatn",Tahoma,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 .9375rem/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+html[lang=fa] body{line-height:1.85}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0;text-align:start}
+a{color:var(--teal-ink);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:6px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;z-index:90;background:var(--teal);color:var(--on);padding:10px 16px;border-radius:8px}.skip:focus{top:12px}
+.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+html[dir=rtl] .flip{transform:scaleX(-1)}
+.mono,code,pre{font-family:var(--mono);font-size:.8125rem;direction:ltr;unicode-bidi:isolate}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--mute)}.small{font-size:.8438rem}
+/* frame */
+.app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;height:100dvh;border-inline-end:1px solid var(--line);padding:20px 14px 16px;display:flex;flex-direction:column;gap:20px;overflow-y:auto}
+.brand{min-height:42px;display:flex;align-items:center;gap:10px;padding:0 8px;font:400 1.5rem/1.2 "Instrument Serif",Georgia,serif;color:var(--ink);text-decoration:none;direction:ltr;letter-spacing:-.01em}
+html[lang=fa] :is(.num,.n,.bal,.slot,.kpis b,td){font-variant-numeric:normal!important}
+html[dir=rtl] .brand{justify-content:flex-end}
+.brand .i{width:26px;height:26px;stroke:none;fill:var(--teal)}.brand .i path{stroke:var(--bg);stroke-width:2.6}
+.roles{display:grid;gap:2px;padding:4px;background:var(--sunk);border-radius:12px}
+.roles .cap{padding:4px 8px 2px;font-size:.7813rem;color:var(--mute)}
+.roles button{display:flex;align-items:center;gap:10px;padding:6px 8px;min-height:44px;border-radius:9px;color:var(--mute);transition:background .18s,color .18s}
+.roles button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:var(--shadow);font-weight:600}
+.roles b{display:block;font-weight:inherit;line-height:1.3}.roles span span{display:block;font-size:.7813rem;font-weight:400;line-height:1.35;color:var(--mute)}
+.ava{width:30px;height:30px;border-radius:50%;flex:none;display:block}
+.nav{display:grid;gap:2px}
+.nav button{display:flex;align-items:center;gap:11px;min-height:42px;padding:0 10px;border-radius:9px;color:var(--mute);font-weight:500;white-space:nowrap;transition:background .18s,color .18s}
+.nav button:hover{background:var(--sunk);color:var(--ink)}
+.nav button[aria-current]{background:var(--wash);color:var(--teal-ink);font-weight:600}
+.nav .cnt{margin-inline-start:auto;font-size:.7813rem}
+.side footer{margin-top:auto;padding:0 8px;font-size:.8125rem;color:var(--mute);display:grid;gap:6px}
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;min-height:64px;padding:8px 32px}
+.top h1{font:400 1.75rem/1.2 var(--serif);letter-spacing:-.01em;margin-inline-end:auto}html[lang=fa] .top h1{font-size:1.25rem;font-weight:700}
+.ib{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:42px;height:42px;padding:0 11px;border-radius:10px;color:var(--mute);position:relative;transition:background .18s,color .18s;white-space:nowrap}
+.ib:hover{background:var(--sunk);color:var(--ink)}
+.ib .dot{position:absolute;top:5px;inset-inline-end:4px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--bad);color:var(--card);font:600 .6875rem/17px var(--sans);text-align:center}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:var(--card)}
+.seg button{min-width:42px;height:40px;padding:0 10px;text-align:center;font-weight:600;font-size:.8438rem;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+main{padding:28px 32px 96px;max-width:1240px;display:grid;gap:28px;outline:0}
+main>*{min-width:0}
+.banner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--brass-wash);border:1px solid color-mix(in srgb,var(--brass) 30%,transparent);border-radius:12px;padding:8px 8px 8px 16px;font-size:.875rem}
+html[dir=rtl] .banner{padding:8px 16px 8px 8px}.banner p{flex:1 1 300px}
+/* blocks */
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:20px;min-width:0}
+.card>h2,.h2{font:400 1.5rem/1.25 var(--serif);letter-spacing:-.01em}html[lang=fa] :is(.card>h2,.h2){font-size:1.0938rem;font-weight:700;line-height:1.7}
+.card>h2+p,.h2+p{color:var(--mute);margin-top:4px;max-width:68ch}
+h3{font-size:.9688rem;font-weight:650}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between{justify-content:space-between}
+.stack{display:grid;gap:14px;min-width:0}.mt{margin-top:16px}
+.cols{display:grid;gap:20px;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);align-items:start}.half{grid-template-columns:repeat(2,minmax(0,1fr))}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:8px 16px;border-radius:10px;border:1px solid var(--line2);background:var(--card);font-weight:600;font-size:.875rem;line-height:1.35;text-decoration:none;color:var(--ink);transition:background .18s,border-color .18s,transform .18s}
+.btn:hover{border-color:var(--mute)}.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:var(--on)}.btn.pri:hover{background:color-mix(in srgb,var(--teal) 88%,var(--ink))}
+.btn.bad{color:var(--bad)}.btn[disabled]{opacity:.5;cursor:not-allowed}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:20px;font-size:.7813rem;font-weight:600;background:var(--sunk);color:var(--mute);white-space:nowrap}
+.tag.ok{background:var(--ok-wash);color:var(--ok)}.tag.warn{background:var(--brass-wash);color:var(--brass-ink)}.tag.bad{background:var(--bad-wash);color:var(--bad)}.tag.teal{background:var(--wash);color:var(--teal-ink)}
+.tag.mono{font-weight:500}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.3}}
+label.f{display:grid;gap:5px;font-size:.8438rem;font-weight:600;min-width:0}
+.in{min-height:42px;width:100%;padding:8px 12px;border:1px solid var(--line2);border-radius:10px;background:var(--card);font-weight:400;font-size:.9375rem}
+select.in{appearance:none;padding-inline-end:34px;background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(-45deg,transparent 50%,var(--mute) 50%);background-size:5px 5px;background-repeat:no-repeat;background-position:right 18px center,right 13px center}
+html[dir=rtl] select.in{background-position:left 13px center,left 18px center}
+.list{display:grid}.list>li{padding:13px 0;border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;flex-wrap:wrap}.list>li:first-child{border-top:0}
+.list .g{flex:1 1 200px;min-width:0}.list .g b{font-weight:600;overflow-wrap:anywhere}.list .g>span{display:block;color:var(--mute);font-size:.8438rem}
+.tw{position:relative;overflow-x:auto;margin:14px -20px -20px;border-top:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:.8438rem}th,td{padding:11px 12px;text-align:start;border-bottom:1px solid var(--line);white-space:nowrap}th{font-weight:600;color:var(--mute);font-size:.7813rem}tr:last-child td{border-bottom:0}
+th:first-child,td:first-child{padding-inline-start:20px}th:last-child,td:last-child{padding-inline-end:20px}td.n,th.n{text-align:end}
+.empty{padding:22px;text-align:center;color:var(--mute);border:1px dashed var(--line2);border-radius:12px}
+/* overview */
+.hero{display:grid;gap:14px;padding:18px 0 6px;max-width:860px}
+.hero h2{font:400 clamp(2.25rem,4.6vw,3.625rem)/1.05 var(--serif);letter-spacing:-.022em}
+html[lang=fa] .hero h2{font-weight:750;font-size:clamp(1.65rem,3.3vw,2.55rem);line-height:1.5;letter-spacing:0}
+.hero p{font-size:1.0625rem;color:var(--mute);max-width:62ch}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;box-shadow:var(--shadow)}
+.kpis button{padding:16px 18px;border-inline-start:1px solid var(--line);transition:background .18s;min-width:0}.kpis button:first-child{border:0}.kpis button:hover{background:var(--sunk)}
+.kpis span{display:block;font-size:.8125rem;color:var(--mute);line-height:1.5}.kpis b{display:block;font-size:1.375rem;font-weight:650;letter-spacing:-.02em;line-height:1.5;font-variant-numeric:tabular-nums}html[lang=fa] .kpis b{font-size:1.1875rem;letter-spacing:0;line-height:1.8}
+.next{background:var(--teal);color:#F4FAF7;border-color:transparent;display:grid;gap:14px;position:relative;overflow:hidden}html[data-theme=dark] .next{background:#12403A}
+.next h2{font:400 2rem/1.15 var(--serif)!important}html[lang=fa] .next h2{font-size:1.375rem!important;font-weight:700!important}
+.next .muted{color:#C9E0D9}.next .btn{background:#FAF9F6;color:#0F3F38;border-color:transparent;justify-self:start}
+.bars{display:flex;align-items:flex-end;gap:5px;height:44px;opacity:.85}.bars i{flex:1;background:#D9B06A;border-radius:3px 3px 0 0;min-width:3px}
+.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.node{border:1px solid var(--line2);border-radius:12px;padding:12px 14px;min-height:74px;background:var(--card);position:relative;transition:border-color .18s,background .18s}
+.node b{display:block;font-weight:600;font-size:.9063rem;line-height:1.5}.node span{font-size:.8125rem;color:var(--mute);display:block;line-height:1.5}
+.node[aria-pressed=true]{border-color:var(--teal);background:var(--wash)}
+.node.core{grid-column:1/-1}.node.apart{border-style:dashed;border-color:var(--brass)}
+.why{margin-top:14px;padding:14px 16px;background:var(--sunk);border-radius:12px;min-height:84px}
+/* calendar */
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:16px}
+.day{display:grid;gap:6px;align-content:start;min-width:0}
+.day header{padding:6px 4px;text-align:center;border-bottom:1px solid var(--line);line-height:1.4;font-size:.8125rem;color:var(--mute)}.day header b{display:block;color:var(--ink);font-size:1.0625rem;font-weight:600}
+.day.today header{border-color:var(--brass)}.day.today header b{color:var(--brass-ink)}
+.slot{min-height:44px;border-radius:9px;border:1px solid var(--teal);color:var(--teal-ink);background:var(--card);text-align:center;font-weight:600;font-size:.875rem;font-variant-numeric:tabular-nums;transition:background .18s,color .18s;width:100%;line-height:1.35;padding:4px 2px;overflow-wrap:anywhere}
+.slot:hover:not([disabled]){background:var(--wash)}
+.slot[aria-pressed=true]{background:var(--teal);color:var(--on)}
+.slot small{display:block;font-weight:500;font-size:.75rem}
+.slot.taken{border-color:transparent;background:var(--sunk);color:var(--mute);font-weight:500}.slot.mine{background:var(--brass-wash);border-color:var(--brass);color:var(--brass-ink)}
+.slot[disabled]{cursor:default}.slot.past{border-color:transparent;background:none;color:var(--mute);font-weight:400;text-decoration:line-through}
+.slot.add{border-style:dashed;border-color:var(--line2);color:var(--mute)}
+.lanes{display:grid;gap:10px;margin-top:16px}
+.lane{display:grid;grid-template-columns:120px minmax(0,1fr) 120px;gap:12px;align-items:center}
+.track{height:34px;border-radius:9px;background:var(--sunk);position:relative;overflow:hidden}
+.track i{position:absolute;inset-block:0;inset-inline-start:0;width:0;background:var(--teal);transition:width .5s var(--ease)}
+.track span{position:absolute;inset:0;display:flex;align-items:center;padding-inline:12px;font-size:.8125rem;white-space:nowrap;color:var(--ink)}.track.wait i{background:color-mix(in srgb,var(--brass) 45%,transparent)}.track.done span{color:var(--on)}.track.no i{background:var(--bad-wash)}
+/* classroom */
+.gauge{display:grid;gap:5px}.gauge .row{font-size:.8438rem}.meter{height:8px;border-radius:5px;background:var(--sunk);overflow:hidden}.meter i{display:block;height:100%;background:var(--teal);border-radius:5px;transition:width .5s var(--ease)}.meter.hot i{background:var(--bad)}.meter.warm i{background:var(--brass)}
+.room{background:#10181E;color:#E8EEF1;border-radius:14px;overflow:hidden;display:grid;grid-template-columns:190px minmax(0,1fr)}
+.room aside{padding:14px;border-inline-end:1px solid #28343D;display:grid;gap:10px;align-content:start;font-size:.8438rem}.room aside li{display:flex;gap:9px;align-items:center}
+.room aside small{display:block;color:#A9B7C0;font-size:.75rem;line-height:1.4}
+.board{padding:14px;display:grid;gap:12px;min-width:0}.board svg{width:100%;height:auto;border-radius:9px;display:block}
+.room .btn{background:#1E2A32;border-color:#36454F;color:#E8EEF1}.room .btn.on{background:#A62B2B;border-color:#A62B2B;color:#fff}
+.url{display:block;padding:10px 12px;border-radius:9px;background:var(--code);color:var(--code-ink);overflow-wrap:anywhere;text-align:left;font-size:.7813rem;line-height:1.65}
+.verdict{padding:14px 16px;border-radius:12px;background:var(--sunk);display:grid;gap:6px}.verdict.ok{background:var(--ok-wash)}.verdict.warn{background:var(--brass-wash)}.verdict.bad{background:var(--bad-wash)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+/* messages, files, wallet */
+.sms{max-width:380px;background:var(--sunk);border-radius:16px;border-end-start-radius:4px;padding:12px 16px;line-height:1.8;unicode-bidi:plaintext}
+.steps4{display:flex;gap:6px;align-items:flex-end;margin-top:12px}.steps4 div{flex:1;font-size:.7813rem;color:var(--mute);text-align:center}.steps4 i{display:block;border-radius:5px;background:var(--line2);margin-bottom:5px}.steps4 .on{color:var(--brass-ink);font-weight:600}.steps4 .on i{background:var(--brass)}
+.drop{border:1.5px dashed var(--line2);border-radius:14px;padding:26px 20px;text-align:center;display:grid;gap:10px;justify-items:center;transition:border-color .18s,background .18s}.drop.over{border-color:var(--teal);background:var(--wash)}
+.up{display:grid;gap:7px;padding:13px 0;border-top:1px solid var(--line)}.up b{overflow-wrap:anywhere;font-weight:600}
+.cover{width:44px;height:44px;border-radius:10px;flex:none}
+.bal{font-size:2.375rem;font-weight:650;letter-spacing:-.03em;line-height:1.2;font-variant-numeric:tabular-nums}html[lang=fa] .bal{font-size:1.875rem;letter-spacing:0;line-height:1.6}
+.pos{color:var(--ok);font-weight:600}.neg{color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{min-height:42px;padding:6px 14px;border-radius:10px;border:1px solid var(--line2);font-weight:600;font-size:.875rem;background:var(--card)}.chip[aria-pressed=true]{border-color:var(--teal);background:var(--wash);color:var(--teal-ink)}
+/* plan */
+.map2{display:grid}.map2>li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) 150px;gap:8px 22px;padding:16px 0;border-top:1px solid var(--line);align-items:center}.map2>li:first-child{border-top:0}.map2 b{font-weight:650}.map2 .btn{width:100%}
+.phase{counter-reset:p;display:grid}.phase>li{counter-increment:p;display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px 12px;padding:0 0 22px;position:relative}
+.phase>li::before{content:counter(p);width:32px;height:32px;border-radius:50%;border:1.5px solid var(--teal);color:var(--teal-ink);display:grid;place-items:center;font-weight:650;background:var(--card);z-index:1}html[lang=fa] .phase>li::before{content:counter(p,persian)}
+.phase>li:not(:last-child)::after{content:"";position:absolute;inset-inline-start:15.500px;top:32px;bottom:0;border-inline-start:1.5px solid var(--line2)}
+/* overlays */
+dialog{border:0;padding:0;color:inherit;background:var(--card);max-width:none;max-height:none}dialog::backdrop{background:#0b10146b}
+.drawer{position:fixed;inset-block:0;inset-inline:auto 0;margin:0;width:min(560px,100vw);height:100vh;height:100dvh;border-inline-start:1px solid var(--line)}html[dir=rtl] .drawer{inset-inline:auto 0}
+.drawer.wide{width:min(860px,100vw)}
+.drawer[open]{display:flex;flex-direction:column;animation:slide .24s var(--ease)}@keyframes slide{from{transform:translateX(var(--from,40px));opacity:.4}}html[dir=rtl] .drawer{--from:-40px}
+.dh{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 20px;border-bottom:1px solid var(--line)}html[dir=rtl] .dh{padding:12px 20px 12px 12px}.dh h2{font:400 1.5rem/1.3 var(--serif);margin-inline-end:auto}html[lang=fa] .dh h2{font-size:1.125rem;font-weight:700}
+.db{padding:18px 20px 40px;overflow-y:auto;flex:1;display:grid;gap:16px;align-content:start}
+.db>*{min-width:0}
+.tabs{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line);padding:0 12px;scrollbar-width:none;flex:none}
+.tabs button{padding:0 12px;min-height:46px;white-space:nowrap;color:var(--mute);font-weight:600;font-size:.875rem;border-bottom:2px solid transparent;transition:color .18s,border-color .18s}.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--teal)}
+.log{border:1px solid var(--line);border-radius:10px;overflow:hidden}.log summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;min-height:44px;padding:6px 12px;cursor:pointer;direction:ltr;font-family:var(--mono);font-size:.7813rem;list-style:none}.log summary::-webkit-details-marker{display:none}.log summary span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+pre{margin:0;padding:14px;background:var(--code);color:var(--code-ink);overflow-x:auto;text-align:left;font-size:.7813rem;line-height:1.7;border-radius:10px;tab-size:2}.log pre{border-radius:0}
+.k{color:#8FC7FF}.s{color:#E3BE7C}.c{color:#93A4AE}.v{color:#9BDCC4}
+.diff{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.diff figcaption{font-weight:600;font-size:.8438rem;margin-bottom:6px}.diff figure{min-width:0}
+.check li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-top:1px solid var(--line);align-items:start}.check li:first-child{border:0}.check p{grid-column:2/-1;color:var(--mute);font-size:.8438rem}
+#insp{position:fixed;bottom:14px;right:14px;z-index:30;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;background:var(--ink);color:var(--bg);font:600 .8125rem var(--mono);direction:ltr;box-shadow:0 8px 24px -8px #0007;transition:opacity .18s,transform .18s}
+html[dir=rtl] #insp{right:auto;left:14px}
+#insp.away{opacity:0;pointer-events:none;transform:translateY(10px)}#insp.away:focus-visible{opacity:1;pointer-events:auto;transform:none}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:95;display:grid;gap:8px;width:min(440px,calc(100vw - 28px));border:0;padding:0;background:none;margin:0;inset-block-start:auto;overflow:visible}
+.toast{background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:12px;font-size:.9063rem;line-height:1.6;box-shadow:0 12px 30px -10px #0008;animation:rise .22s var(--ease)}@keyframes rise{from{transform:translateY(12px);opacity:0}}
+.toast .st{font:600 .8125rem var(--mono);color:#F1C578}html[data-theme=dark] .toast .st{color:#80520B}
+.toast .btn{min-height:36px;margin-inline-start:auto;flex:none;padding:4px 12px}
+.pal{margin:12vh auto 0;width:min(600px,calc(100vw - 24px));border-radius:16px;overflow:hidden;box-shadow:0 30px 80px -20px #0008}
+.pal input{width:100%;border:0;border-bottom:1px solid var(--line);padding:16px 20px;font-size:1.0625rem;background:none;outline:0}.pal ul{max-height:52vh;overflow-y:auto;padding:8px}
+.pal li{display:flex;align-items:center;gap:12px;min-height:44px;padding:4px 12px;border-radius:9px;cursor:pointer}.pal li[aria-selected=true]{background:var(--wash);color:var(--teal-ink)}.pal li span:last-child{margin-inline-start:auto;font-size:.8125rem;color:var(--mute)}
+.modal{margin:auto;width:min(440px,calc(100vw - 24px));border-radius:16px;padding:24px;box-shadow:0 30px 80px -20px #0008}.modal[open]{display:grid;gap:14px}
+.tour{position:fixed;z-index:60;width:min(350px,calc(100vw - 24px));background:var(--card);border:1px solid var(--line2);border-radius:14px;padding:18px;box-shadow:0 20px 60px -16px #0007;display:grid;gap:10px;margin:0}
+.lit{outline:3px solid var(--brass)!important;outline-offset:4px;border-radius:12px}
+.quiz button{width:100%;min-height:44px;padding:8px 14px;border:1px solid var(--line2);border-radius:10px}.quiz button.right{background:var(--ok-wash);border-color:var(--ok);color:var(--ok)}.quiz button.wrong{background:var(--bad-wash);border-color:var(--bad);color:var(--bad)}
+.said{padding:12px 16px;border-radius:14px;background:var(--sunk)}.said.me{background:var(--wash);justify-self:end;max-width:85%}
+.mob{display:none}
+@media(max-width:1180px){.cols{grid-template-columns:minmax(0,1fr)}.cols.half{grid-template-columns:repeat(2,minmax(0,1fr))}.top,main{padding-inline:24px}.kpis{grid-template-columns:repeat(6,minmax(0,1fr))}.kpis button{grid-column:span 2}.kpis button:nth-child(n+4){grid-column:span 3;border-top:1px solid var(--line)}.kpis button:nth-child(4){border-inline-start:0}.t-lab{display:none}}
+@media(max-width:900px){.app{display:block}.side{display:none}.mob{display:grid;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line)}.mob .roles{grid-template-columns:repeat(3,minmax(0,1fr))}.mob .roles .cap,.mob .roles span span,.mob .roles .ava{display:none}.mob .roles button{justify-content:center;text-align:center}.mob .nav{display:flex;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}.mob .nav .i{display:none}.mob .nav button{padding:0 13px;min-height:44px}
+.top{padding-inline:16px;min-height:58px;gap:2px}.top h1{display:none}.top .brand{display:flex!important;margin-inline-end:auto;padding:0;font-size:1.3125rem}main{padding:20px 16px 96px;gap:22px}.cols.half{grid-template-columns:minmax(0,1fr)}
+.week{grid-template-columns:minmax(0,1fr);gap:0}.day{grid-template-columns:78px minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid var(--line);align-items:start}.day header{border:0;text-align:start;padding:2px 0}.day .sl{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}.day.none{display:none}}
+.day .sl{display:grid;gap:6px}
+.top .brand{display:none}
+@media(max-width:620px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis button,.kpis button:nth-child(n+4){grid-column:auto;border-inline-start:0;border-top:1px solid var(--line);padding:12px 14px}.kpis button:nth-child(-n+2){border-top:0}.kpis button:nth-child(even){border-inline-start:1px solid var(--line)}.kpis button:last-child{grid-column:1/-1}
+.map{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.lane{grid-template-columns:minmax(0,1fr) auto}.lane .track{grid-column:1/-1;grid-row:2}.room{grid-template-columns:minmax(0,1fr)}.room aside{border:0;border-bottom:1px solid #28343D}.room aside ul{display:flex;gap:14px;flex-wrap:wrap}.diff,.grid3{grid-template-columns:minmax(0,1fr)}.map2>li{grid-template-columns:minmax(0,1fr)}.map2 .btn{width:auto;justify-self:start}.card{padding:16px}.tw{margin:14px -16px -16px}.brand span{display:none}.top .brand span{display:inline}.ib{min-width:40px;padding:0 9px}.top .tr{display:none}.log summary{grid-template-columns:auto minmax(0,1fr) auto}.log summary span:last-child{display:none}}
+@media(max-width:360px){.top .brand span{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media print{.side,.top,.mob,#insp,#toast{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" id="skip"></a>
+<div class="app"><aside class="side" id="side"></aside><div><header class="top" id="top"></header><div class="mob" id="mob"></div><main id="main" tabindex="-1"></main></div></div>
+<button id="insp" type="button" aria-haspopup="dialog">&gt;_ Inspector</button>
+<dialog class="drawer wide" id="dInsp"></dialog><dialog class="drawer" id="dNote"></dialog><dialog class="drawer" id="dAi"></dialog><dialog class="pal" id="dPal"></dialog><dialog class="modal" id="dPay"></dialog>
+<div id="toast" role="status" aria-live="polite" popover="manual"></div>
+<noscript><p style="padding:24px">This demo needs JavaScript. The Laravel code is at https://github.com/Adelehshafi/cadencelearn</p></noscript>
+<script>
+"use strict";
+/* ---------- helpers: every node is built with textContent, never innerHTML ---------- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+function put(el, props, kids) {
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v === false || v == null) continue;
+    if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else if (k === "value") el.value = v;
+    else el.setAttribute(k === "cls" ? "class" : k, v === true ? "" : v);
+  }
+  el.append(...kids.flat(9).filter(x => x !== false && x != null).map(x => x instanceof Node ? x : String(x)));
+  return el;
+}
+const h = (tag, props, ...kids) => put(document.createElement(tag), props, kids);
+const s = (tag, props, ...kids) => put(document.createElementNS("http://www.w3.org/2000/svg", tag), props, kids);
+const ICONS = {
+  home: "M4 11 12 4l8 7v9h-5v-6H9v6H4z", cal: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4", room: "M3 6h13v12H3zM16 10l5-3v10l-5-3", sms: "M4 5h16v11H9l-5 4z", file: "M6 3h8l4 4v14H6zM14 3v4h4", wallet: "M3 7h18v12H3zM3 7l12-3v3M16 13h2", plan: "M5 4v16M5 5h11l-2 4 2 4H5",
+  bell: "M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4", search: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5", theme: "M12 4a8 8 0 1 0 0 16zM12 4a8 8 0 0 1 0 16", x: "M6 6l12 12M18 6 6 18", ai: "M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z", tour: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15 9l-2 4-4 2 2-4z", prev: "M15 5l-7 7 7 7", next: "M9 5l7 7-7 7", down: "M12 4v11M7 11l5 5 5-5M5 20h14", up: "M12 20V8M7 12l5-5 5 5M5 4h14", check: "M5 12l5 5 9-10", lock: "M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3",
+};
+const icon = (n, cls = "") => s("svg", { class: "i " + cls, viewBox: "0 0 24 24", "aria-hidden": "true" }, s("path", { d: ICONS[n] }));
+const mark = () => s("svg", { class: "i", viewBox: "0 0 32 32", "aria-hidden": "true" }, s("rect", { width: 32, height: 32, rx: 7 }), s("path", { d: "M8 19v-6M13 23V9M18 20v-8M23 17.5v-3" }));
+
+/* Real SHA-256, so every checksum in this demo can be recomputed and compared. */
+function sha256(bytes) {
+  const K = sha256.K ||= (() => { const out = [], p = []; for (let n = 2; p.length < 64; n++) if (p.every(q => n % q)) { p.push(n); const c = Math.cbrt(n); out.push((c - Math.floor(c)) * 2 ** 32 | 0); } return out; })();
+  let H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+  const len = bytes.length, m = new Uint8Array(((len + 72) >> 6) << 6), dv = new DataView(m.buffer);
+  m.set(bytes); m[len] = 128; dv.setUint32(m.length - 4, len * 8);
+  const r = (x, n) => x >>> n | x << 32 - n, w = new Int32Array(64);
+  for (let o = 0; o < m.length; o += 64) {
+    for (let i = 0; i < 64; i++) w[i] = i < 16 ? dv.getInt32(o + i * 4) : (r(w[i - 2], 17) ^ r(w[i - 2], 19) ^ w[i - 2] >>> 10) + w[i - 7] + (r(w[i - 15], 7) ^ r(w[i - 15], 18) ^ w[i - 15] >>> 3) + w[i - 16] | 0;
+    let [a, b, c, d, e, f, g, z] = H;
+    for (let i = 0; i < 64; i++) {
+      const t = z + (r(e, 6) ^ r(e, 11) ^ r(e, 25)) + (e & f ^ ~e & g) + K[i] + w[i] | 0, u = (r(a, 2) ^ r(a, 13) ^ r(a, 22)) + (a & b ^ a & c ^ b & c) | 0;
+      z = g; g = f; f = e; e = d + t | 0; d = c; c = b; b = a; a = t + u | 0;
+    }
+    H = [a, b, c, d, e, f, g, z].map((x, i) => x + H[i] | 0);
+  }
+  const out = new Uint8Array(32), od = new DataView(out.buffer); H.forEach((x, i) => od.setInt32(i * 4, x)); return out;
+}
+const enc = t => new TextEncoder().encode(t), hex = b => [...b].map(x => x.toString(16).padStart(2, "0")).join("");
+const sha = t => hex(sha256(enc(t)));
+function hmac(key, text) { const k = new Uint8Array(64); k.set(enc(key)); const pad = (x, b) => { const o = new Uint8Array(64 + b.length); o.set(k.map(y => y ^ x)); o.set(b, 64); return sha256(o); }; return hex(pad(0x5c, pad(0x36, enc(text)))); }
+const rid = (n = 8) => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => "ABCDEFGHJKMNPQRSTUVWXYZ23456789"[b % 31]).join("");
+
+/* ---------- language, numbers, dates ---------- */
+const root = document.documentElement, REPO = "https://github.com/Adelehshafi/cadencelearn", CODE = REPO + "/blob/main/backend-laravel/";
+const readJson = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const writeJson = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode: the demo still works, it just forgets */ } };
+const P = Object.assign({ role: "student", tz: "Asia/Tehran", toured: false }, readJson("cadencelearn.prefs", {}), { lang: root.lang, theme: root.dataset.theme });
+const fa = () => P.lang === "fa", L = (en, faText) => fa() ? faText : en, T = pair => pair[fa() ? 1 : 0];
+const savePrefs = () => writeJson("cadencelearn.prefs", P);
+const loc = () => fa() ? "fa-IR" : "en-US", cal = () => fa() ? "fa-IR-u-ca-persian" : "en-GB";
+const n = (x, o) => new Intl.NumberFormat(loc(), o).format(x);
+const digits = t => fa() ? String(t).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]) : String(t);
+const RATE = 25000; // sample rate: tomans for one US dollar
+const money = (t, sign) => { const v = fa() ? n(Math.abs(t)) + " تومان" : new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(Math.abs(t) / RATE); return (t < 0 ? "−" : sign ? "+" : "") + v; };
+const fmt = (t, o) => new Intl.DateTimeFormat(cal(), { timeZone: P.tz, ...o }).format(t);
+const clock = t => fmt(t, { hour: "2-digit", minute: "2-digit", hour12: false });
+const dayName = t => fmt(t, { weekday: "long", day: "numeric", month: "long" });
+const when = t => dayName(t) + L(", ", "، ") + clock(t);
+const size = b => b < 1e6 ? n(Math.max(1, Math.round(b / 1024))) + L(" KB", " کیلوبایت") : n(b / 1048576, { maximumFractionDigits: 1 }) + L(" MB", " مگابایت");
+const mmss = ms => digits(String(Math.floor(ms / 60000)).padStart(2, "0") + ":" + String(Math.floor(ms / 1000) % 60).padStart(2, "0"));
+const MIN = 6e4, HOUR = 36e5, DAY = 864e5, TEHRAN = 3.5 * HOUR; // Iran has kept UTC+03:30 all year since 2022
+
+/* ---------- sample school ---------- */
+const PEOPLE = {
+  sara: { n: ["Sara Ahmadi", "سارا احمدی"], c: ["#B8822E", "#2B1D12", "#F0C9A4"] }, nima: { n: ["Nima Kiani", "نیما کیانی"], c: ["#0F5C52", "#221A14", "#E8B98F"] },
+  leila: { n: ["Leila Rostami", "لیلا رستمی"], c: ["#7A3B2E", "#3A2418", "#F2CDAE"] }, omid: { n: ["Omid Farahani", "امید فراهانی"], c: ["#2F4858", "#4A4038", "#DDAE86"] },
+  ops: { n: ["School office", "دفتر آموزش"], c: ["#5A6472", "#1B1B1B", "#E9C3A0"] }, reza: { n: ["Reza Moradi", "رضا مرادی"], c: ["#46603A", "#1D1712", "#E3B48B"] }, mina: { n: ["Mina Sharifi", "مینا شریفی"], c: ["#8A5A7A", "#2A1A14", "#F3D0B5"] },
+};
+const who = id => T(PEOPLE[id].n);
+const avatar = id => { const [bg, hair, skin] = PEOPLE[id].c, long = ["sara", "leila", "mina"].includes(id); return s("svg", { class: "ava", viewBox: "0 0 40 40", "aria-hidden": "true" }, s("rect", { width: 40, height: 40, fill: bg }), long && s("path", { d: "M9 34V18a11 11 0 0 1 22 0v16z", fill: hair }), s("path", { d: "M6 42c0-9 6-13 14-13s14 4 14 13z", fill: "#FAF9F6", opacity: ".92" }), s("path", { d: "M17 24h6v7l-3 2-3-2z", fill: skin }), s("ellipse", { cx: 20, cy: 18, rx: 7, ry: 8.2, fill: skin }), s("path", { d: long ? "M12.500 18c0-6 3-9 7.500-9s7.500 3 7.500 9c-2-1-3-4-3-5-3 2-8 2-12 5z" : "M12.600 16c-.6-6 3-8.500 7.400-8.500s8 2.500 7.400 8.500c-1.400-3-2-4-3.400-4.300-3 .8-6 .8-8 0-1.400.300-2 1.300-3.400 4.300z", fill: hair })); };
+const COURSES = {
+  ielts: { ins: "nima", price: 850000, t: ["IELTS Speaking", "مکالمهٔ آیلتس"], c: ["#0F5C52", "#D9B06A"] }, writing: { ins: "nima", price: 780000, t: ["Academic Writing", "نگارش دانشگاهی"], c: ["#7A3B2E", "#F0D9B5"] },
+  calc: { ins: "leila", price: 620000, t: ["Calculus I", "ریاضی عمومی ۱"], c: ["#2F4858", "#E3BE7C"] }, ui: { ins: "omid", price: 740000, t: ["Interface Design", "طراحی رابط کاربری"], c: ["#B8822E", "#FAF3E3"] },
+};
+const cover = id => { const [a, b] = COURSES[id].c, d = { ielts: "M8 30a14 14 0 0 1 28 0M14 30a8 8 0 0 1 16 0M22 30v6", writing: "M9 34 31 12M9 34h26M27 9l7 7", calc: "M8 34C16 34 14 12 22 12s6 22 14 22M8 22h28", ui: "M10 10h11v11H10zM24 24h11v11H24zM24 15.500h11M10 29.500h11" }[id]; return s("svg", { class: "cover", viewBox: "0 0 44 44", "aria-hidden": "true" }, s("rect", { width: 44, height: 44, fill: a }), s("path", { d, stroke: b, "stroke-width": 2.6, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" })); };
+const LESSONS = {
+  ielts: { t: ["Speaking, part 2", "بخش ۲ مکالمه"], seg: [
+    [45, ["cue card", "کارت موضوع"], ["The cue card gives you one topic and four points to cover.", "کارت موضوع یک موضوع و چهار نکته برای صحبت به شما می‌دهد."]],
+    [190, ["one minute", "یک دقیقه"], ["You have one minute to prepare, so write key words and not sentences.", "برای آماده شدن یک دقیقه وقت دارید؛ پس کلمه‌های کلیدی بنویسید، نه جملهٔ کامل."]],
+    [410, ["linking words", "کلمه‌های ربط"], ["Use linking words to connect your points and keep speaking for two minutes.", "با کلمه‌های ربط نکته‌ها را به هم وصل کنید تا دو دقیقه صحبت ادامه پیدا کند."]],
+    [655, ["past tense", "زمان گذشته"], ["Most topics ask about an experience, so the past tense carries the story.", "بیشتر موضوع‌ها دربارهٔ یک تجربه‌اند؛ پس زمان گذشته داستان را پیش می‌برد."]]] },
+  writing: { t: ["The clear paragraph", "پاراگراف روشن"], seg: [
+    [30, ["topic sentence", "جملهٔ موضوع"], ["The topic sentence says what the whole paragraph will prove.", "جملهٔ موضوع می‌گوید کل پاراگراف قرار است چه چیزی را ثابت کند."]],
+    [220, ["evidence", "شاهد"], ["Each claim needs evidence, such as a number or a source.", "هر ادعا به یک شاهد نیاز دارد؛ مثل یک عدد یا یک منبع."]],
+    [480, ["conclusion", "نتیجه"], ["The conclusion answers the question and adds no new facts.", "نتیجه به پرسش پاسخ می‌دهد و مطلب تازه‌ای اضافه نمی‌کند."]],
+    [600, ["active voice", "جملهٔ معلوم"], ["The active voice is shorter and shows who did the work.", "جملهٔ معلوم کوتاه‌تر است و نشان می‌دهد کار را چه کسی انجام داده."]]] },
+  calc: { t: ["The idea of a derivative", "مفهوم مشتق"], seg: [
+    [60, ["derivative", "مشتق"], ["The derivative is the slope of the curve at one point.", "مشتق همان شیب منحنی در یک نقطه است."]],
+    [250, ["limit", "حد"], ["A limit lets two points come close without ever meeting.", "حد اجازه می‌دهد دو نقطه بی‌نهایت به هم نزدیک شوند، بدون اینکه یکی شوند."]],
+    [470, ["maximum", "بیشینه"], ["At a maximum of a smooth curve, the slope is zero.", "در نقطهٔ بیشینه روی یک منحنی هموار، شیب صفر است."]],
+    [700, ["speed", "سرعت"], ["If the curve shows distance, its slope is the speed.", "اگر منحنی مسافت را نشان بدهد، شیب آن سرعت است."]]] },
+  ui: { t: ["Order before decoration", "نظم پیش از تزیین"], seg: [
+    [40, ["hierarchy", "سلسله‌مراتب"], ["Hierarchy tells the eye what to read first.", "سلسله‌مراتب به چشم می‌گوید اول چه چیزی را بخواند."]],
+    [240, ["spacing", "فاصله"], ["Spacing groups related things better than lines do.", "فاصله بهتر از خط، چیزهای مرتبط را کنار هم نگه می‌دارد."]],
+    [455, ["contrast", "کنتراست"], ["Contrast keeps text readable in sunlight and for weak eyes.", "کنتراست متن را زیر نور آفتاب و برای چشم ضعیف خوانا نگه می‌دارد."]],
+    [640, ["label", "برچسب"], ["A button label should say what will happen.", "برچسب دکمه باید بگوید چه اتفاقی می‌افتد."]]] },
+};
+const TEMPLATES = {
+  "booking.confirmed": { p: "cl-confirmed", n: ["Session booked", "رزرو جلسه"], x: ["{name}, your {course} session is booked for {date} at {time}.", "{name} عزیز، جلسهٔ {course} شما برای {date} ساعت {time} رزرو شد."] },
+  "booking.cancelled": { p: "cl-cancelled", n: ["Session cancelled", "لغو جلسه"], x: ["{name}, your {course} session on {date} was cancelled.", "{name} عزیز، جلسهٔ {course} شما در {date} لغو شد."] },
+  "session.reminder.24h": { p: "cl-reminder-24h", n: ["Reminder, 24 hours before", "یادآوری ۲۴ ساعت قبل"], x: ["{name}, {course} is tomorrow at {time}.", "{name} عزیز، کلاس {course} فردا ساعت {time} برگزار می‌شود."] },
+  "session.reminder.1h": { p: "cl-reminder-1h", n: ["Reminder, 1 hour before", "یادآوری ۱ ساعت قبل"], x: ["{name}, {course} starts in one hour, at {time}.", "{name} عزیز، کلاس {course} یک ساعت دیگر، ساعت {time} شروع می‌شود."] },
+  "session.reminder.10m": { p: "cl-reminder-10m", n: ["Reminder, 10 minutes before", "یادآوری ۱۰ دقیقه قبل"], x: ["{name}, the {course} classroom is open.", "{name} عزیز، کلاس {course} باز است و می‌توانید وارد شوید."] },
+  "recording.ready": { p: "cl-recording", n: ["Recording ready", "آماده شدن ضبط"], x: ["{name}, the recording of {course} is ready.", "{name} عزیز، فایل ضبط‌شدهٔ کلاس {course} آماده است."] },
+};
+const REMIND = { "session.reminder.24h": 1440, "session.reminder.1h": 60, "session.reminder.10m": 10 };
+
+/* ---------- state ---------- */
+const KEY = "cadencelearn.v1";
+const weekStart = (t = Date.now()) => { const d = Math.floor((t + TEHRAN) / DAY), dow = (d + 4) % 7; return (d - (fa() ? (dow + 1) % 7 : (dow + 6) % 7)) * DAY - TEHRAN; };
+let S;
+function seed() {
+  const now = Date.now(), day0 = Math.floor((now + TEHRAN) / DAY) * DAY - TEHRAN;
+  let r = 7; const rnd = () => (r = r * 16807 % 2147483647) / 2147483647;
+  S = { made: day0, slots: [], bookings: [], ledger: [], payments: [], webhooks: [], jobs: [], notes: [], files: [], log: [], recordings: [], lastHook: null };
+  for (const ins of ["nima", "leila", "omid"]) for (let d = -2; d < 14; d++) {
+    const base = day0 + d * DAY; if (new Date(base + TEHRAN).getUTCDay() === 5) continue;
+    for (const hr of [9, 10, 11, 14, 16, 17, 18, 19]) if (rnd() < .5) S.slots.push({ id: `${ins}-${base + hr * HOUR}`, ins, s: base + hr * HOUR, e: base + (hr + 1) * HOUR });
+  }
+  move(3000000, "topup", "PAY-SAMPLE", "payment:PAY-SAMPLE", now - 3 * DAY);
+  const past = S.slots.find(x => x.ins === "leila" && x.s < now - 5 * HOUR);
+  if (past) add("sara", past, "calc", now - 2.5 * DAY, true);
+  const live = Math.floor(now / (5 * MIN)) * 5 * MIN; S.slots = S.slots.filter(x => !(x.ins === "nima" && x.s < live + HOUR && x.e > live));
+  const ls = { id: `nima-${live}`, ins: "nima", s: live, e: live + HOUR }; S.slots.push(ls); add("sara", ls, "ielts", now - 26 * HOUR);
+  const up = S.slots.find(x => x.ins === "omid" && x.s > now + 30 * HOUR); add("sara", up, "ui", now - 20 * HOUR);
+  let i = 0; for (const x of S.slots) if (x.s > now + HOUR && !bookingOf(x) && rnd() < .3) add(i++ % 2 ? "reza" : "mina", x, Object.keys(COURSES).find(c => COURSES[c].ins === x.ins), now - DAY);
+  const f = (course, name, bytes, hrs) => S.files.push({ id: rid(10).toLowerCase(), course, name, size: bytes, sha: sha(name + bytes), at: now - hrs * HOUR });
+  f("ielts", "speaking-part-2.pdf", 2411724, 50); f("ielts", "sample-answers.mp3", 18874368, 48); f("calc", "derivative-exercises.pdf", 1153434, 90); f("ui", "spacing-study.mp4", 194615705, 30); f("writing", "paragraph-workbook.docx", 734003, 70);
+  const failed = S.jobs.find(j => j.st === "queued" && j.stu === "reza"); if (failed) Object.assign(failed, { st: "failed", tries: 1, err: "gateway refused (424)" });
+  save();
+  function add(stu, slot, course, at, done) {
+    const c = COURSES[course], b = { code: "CL-" + rid(), slot: slot.id, s: slot.s, e: slot.e, course, ins: slot.ins, stu, price: c.price, st: "confirmed", at, key: rid(24) };
+    S.bookings.push(b); if (stu === "sara") move(-c.price, "booking", b.code, "booking:" + b.code, at); remind(b, at, done); return b;
+  }
+}
+const save = () => writeJson(KEY, S);
+const bookingOf = slot => S.bookings.find(b => b.slot === slot.id && b.st === "confirmed");
+const balance = () => S.ledger.at(-1)?.after ?? 0;
+/* The browser twin of WalletService::move() */
+function move(amount, type, ref, key, at = Date.now()) {
+  const done = S.ledger.find(x => x.key === key); if (done) return done;
+  const row = { at, type, amount, after: balance() + amount, ref, key }; S.ledger.push(row); return row;
+}
+function remind(b, at = Date.now(), done) {
+  for (const j of S.jobs) if (j.code === b.code && ["queued", "retrying"].includes(j.st)) j.st = "cancelled";
+  const push = (tpl, t) => S.jobs.push({ id: S.jobs.length + 1, code: b.code, stu: b.stu, course: b.course, s: b.s, tpl, t, st: t < Date.now() - MIN || done ? "sent" : "queued", tries: t < Date.now() - MIN || done ? 1 : 0 });
+  push("booking.confirmed", at); for (const [tpl, m] of Object.entries(REMIND)) if (b.s - m * MIN > at) push(tpl, b.s - m * MIN);
+}
+const note = (kind, en, faText, view) => S.notes.unshift({ kind, x: [en, faText], at: Date.now(), read: false, view });
+function load() {
+  S = readJson(KEY, null);
+  const now = Date.now(), ok = S && S.slots?.length && S.made === Math.floor((now + TEHRAN) / DAY) * DAY - TEHRAN && S.bookings.some(b => b.stu === "sara" && b.ins === "nima" && b.st === "confirmed" && b.s <= now && b.e > now + 5 * MIN);
+  if (!ok) { seed(); note("system", "Welcome. Everything here is sample data, kept only in this browser.", "خوش آمدید. همهٔ داده‌ها نمونه‌اند و فقط در همین مرورگر می‌مانند.", "overview"); save(); }
+}
+
+/* ---------- simulated API: same routes, rules and codes as routes/api.php ---------- */
+class Refusal extends Error { constructor(st, code, en, faText, extra) { super(code); Object.assign(this, { st, code, x: [en, faText], extra }); } }
+const no = (...a) => { throw new Refusal(...a); };
+const me = () => ({ student: "sara", instructor: "nima", admin: "ops" })[P.role];
+async function api(m, p, run, { key, body, ms, quiet } = {}) {
+  const wait = ms ?? 45 + Math.random() * 110; await new Promise(r => setTimeout(r, wait));
+  let st, res, bad = null;
+  try { [st, res] = run(); } catch (e) { if (!(e instanceof Refusal)) throw e; bad = e; st = e.st; res = { code: e.code, message: T(e.x), ...e.extra }; }
+  S.log.unshift({ at: Date.now(), m, p: "/api/v1" + p, st, ms: Math.round(wait), key, rid: "req_" + rid(10).toLowerCase(), body, res }); S.log.length = Math.min(S.log.length, 60);
+  save(); render(); if (bad && !quiet) toast(T(bad.x), st, bad.code === "INSUFFICIENT_FUNDS" ? [L("Top up", "افزایش موجودی"), () => { go("wallet"); topUp(); }] : null);
+  return { st, res, ok: st < 400 };
+}
+const server = {
+  book(stu, slotId, course, key) {
+    const old = S.bookings.find(b => b.key === key && b.stu === stu); if (old) return [200, { data: { code: old.code } }];
+    const slot = S.slots.find(x => x.id === slotId) ?? no(422, "VALIDATION_FAILED", "This time no longer exists.", "این زمان دیگر وجود ندارد."), c = COURSES[course];
+    if (slot.s < Date.now()) no(422, "SLOT_IN_PAST", "This time has passed.", "این زمان گذشته است.");
+    if (bookingOf(slot)) no(409, "SLOT_TAKEN", "Another student booked this time a moment ago.", "همین چند لحظه پیش هنرجوی دیگری این زمان را رزرو کرد.");
+    if (S.bookings.some(b => b.stu === stu && b.st === "confirmed" && b.s < slot.e && b.e > slot.s)) no(409, "STUDENT_BUSY", "You already have a session at this time.", "در این ساعت جلسهٔ دیگری دارید.");
+    if (stu === "sara" && balance() < c.price) no(402, "INSUFFICIENT_FUNDS", "Your wallet balance is not enough for this session.", "موجودی کیف پول برای این جلسه کافی نیست.", { balance: balance(), needed: c.price, shortfall: c.price - balance() });
+    const b = { code: "CL-" + rid(), slot: slot.id, s: slot.s, e: slot.e, course, ins: slot.ins, stu, price: c.price, st: "confirmed", at: Date.now(), key }; S.bookings.push(b);
+    if (stu === "sara") { move(-c.price, "booking", b.code, "booking:" + b.code); note("booking", `${c.t[0]} is booked.`, `جلسهٔ ${c.t[1]} رزرو شد.`, "calendar"); }
+    remind(b); return [201, { data: { code: b.code, status: "confirmed", starts_at: new Date(b.s).toISOString(), price: b.price } }];
+  },
+  mine(code, action) {
+    const b = S.bookings.find(x => x.code === code) ?? no(404, "NOT_FOUND", "Session not found.", "جلسه پیدا نشد."), u = me();
+    if (P.role !== "admin" && b.stu !== u && b.ins !== u) no(403, "FORBIDDEN", "This session belongs to somebody else.", "این جلسه مربوط به شخص دیگری است.");
+    if (action && b.st !== "confirmed") no(409, "BOOKING_CANCELLED", "This session has been cancelled.", "این جلسه لغو شده است.");
+    return b;
+  },
+  cancel(code) {
+    const b = server.mine(code, true); if (b.s < Date.now()) no(409, "SESSION_STARTED", "This session has already started.", "این جلسه شروع شده است.");
+    const pct = P.role === "student" && b.s - Date.now() < 24 * HOUR ? 50 : 100, back = Math.floor(b.price * pct / 100);
+    b.st = "cancelled"; b.refund = back; for (const j of S.jobs) if (j.code === code && ["queued", "retrying"].includes(j.st)) j.st = "cancelled";
+    S.jobs.push({ id: S.jobs.length + 1, code, stu: b.stu, course: b.course, s: b.s, tpl: "booking.cancelled", t: Date.now(), st: "queued", tries: 0 });
+    if (b.stu === "sara") { move(back, "refund", code, "refund:" + code); note("payment", `${COURSES[b.course].t[0]} was cancelled and ${pct}% was returned to the wallet.`, `جلسهٔ ${COURSES[b.course].t[1]} لغو شد و ${new Intl.NumberFormat("fa-IR").format(pct)}٪ مبلغ به کیف پول برگشت.`, "wallet"); }
+    return [200, { data: { code, status: "cancelled", refunded: back } }];
+  },
+  reschedule(code, slotId) {
+    const b = server.mine(code, true), to = S.slots.find(x => x.id === slotId);
+    if (P.role === "student" && b.s - Date.now() < 24 * HOUR) no(409, "TOO_LATE_TO_MOVE", "Sessions can be moved up to 24 hours before they start.", "جلسه را تا ۲۴ ساعت پیش از شروع می‌توان جابه‌جا کرد.");
+    if (!to || to.ins !== b.ins) no(422, "WRONG_INSTRUCTOR", "This time belongs to another instructor.", "این زمان مربوط به مدرس دیگری است.");
+    if (to.s < Date.now()) no(422, "SLOT_IN_PAST", "This time has passed.", "این زمان گذشته است.");
+    if (bookingOf(to)) no(409, "SLOT_TAKEN", "Another student booked this time a moment ago.", "همین چند لحظه پیش هنرجوی دیگری این زمان را رزرو کرد.");
+    if (S.bookings.some(x => x !== b && x.stu === b.stu && x.st === "confirmed" && x.s < to.e && x.e > to.s)) no(409, "STUDENT_BUSY", "The student has another session at this time.", "هنرجو در این ساعت جلسهٔ دیگری دارد.");
+    Object.assign(b, { slot: to.id, s: to.s, e: to.e }); remind(b); note("booking", `${COURSES[b.course].t[0]} was moved to a new time.`, `زمان جلسهٔ ${COURSES[b.course].t[1]} عوض شد.`, "calendar");
+    return [200, { data: { code, starts_at: new Date(b.s).toISOString() } }];
+  },
+  open(ins, start) {
+    if (P.role === "student") no(403, "FORBIDDEN", "Only instructors can change this calendar.", "فقط مدرس می‌تواند این تقویم را تغییر بدهد.");
+    if (start < Date.now()) no(422, "VALIDATION_FAILED", "Choose a time in the future.", "زمانی در آینده انتخاب کنید.");
+    if (S.slots.some(x => x.ins === ins && x.s < start + HOUR && x.e > start)) no(409, "AVAILABILITY_OVERLAP", "This time overlaps another time in the calendar.", "این زمان با زمان دیگری در تقویم تداخل دارد.");
+    S.slots.push({ id: `${ins}-${start}`, ins, s: start, e: start + HOUR }); return [201, { data: { id: `${ins}-${start}`, starts_at: new Date(start).toISOString() } }];
+  },
+  close(id) {
+    if (P.role === "student") no(403, "FORBIDDEN", "Only instructors can change this calendar.", "فقط مدرس می‌تواند این تقویم را تغییر بدهد.");
+    const x = S.slots.find(y => y.id === id); if (x && bookingOf(x)) no(409, "SLOT_BOOKED", "A student has booked this time. Cancel or move the session first.", "این زمان رزرو شده است. اول جلسه را لغو یا جابه‌جا کنید.");
+    S.slots = S.slots.filter(y => y.id !== id); return [204, null];
+  },
+  webhook(ev, sig) {
+    if (sig !== hmac(SECRET.pay, `${ev.t}.${ev.raw}`)) no(401, "SIGNATURE_INVALID", "The signature is not valid.", "امضا معتبر نیست.");
+    const d = JSON.parse(ev.raw); if (S.webhooks.includes(d.id)) return [200, { status: "duplicate_ignored" }];
+    const pay = S.payments.find(x => x.ref === d.reference); if (!pay || pay.amount !== d.amount) no(422, "AMOUNT_MISMATCH", "The paid amount does not match.", "مبلغ پرداخت‌شده مطابقت ندارد.");
+    S.webhooks.push(d.id); if (pay.paid) return [200, { status: "duplicate_ignored" }];
+    pay.paid = true; move(pay.amount, "topup", pay.ref, "payment:" + pay.ref); note("payment", "The wallet was topped up.", "موجودی کیف پول افزایش یافت.", "wallet"); return [200, { status: "processed" }];
+  },
+  join(code) {
+    const b = server.mine(code, true), now = Date.now();
+    if (node.over) no(503, "CLASSROOM_UNAVAILABLE", "The classroom server is busy. Your place is safe; please try again in a moment.", "سرور کلاس شلوغ است. جای شما محفوظ است؛ چند لحظهٔ دیگر دوباره امتحان کنید.", { retry_after: 30 });
+    if (now < b.s - 10 * MIN || now > b.e) no(409, "CLASSROOM_CLOSED", "The classroom opens 10 minutes before the start.", "کلاس ۱۰ دقیقه پیش از شروع باز می‌شود.", { opens_at: new Date(b.s - 10 * MIN).toISOString() });
+    return [200, { data: { url: joinUrl(b) } }];
+  },
+  file(id, right) {
+    const f = S.files.find(x => x.id === id) ?? no(404, "NOT_FOUND", "File not found.", "فایل پیدا نشد."), c = COURSES[f.course], u = me();
+    const manage = P.role === "admin" || c.ins === u, paid = S.bookings.some(b => b.stu === u && b.course === f.course && b.st === "confirmed");
+    if (!(right === "manage" ? manage : manage || paid)) no(403, "FORBIDDEN", ...(right === "manage" ? ["Only the course instructor can delete files.", "فقط مدرس دوره می‌تواند فایل را حذف کند."] : ["Book a session in this course to open its files.", "برای باز کردن فایل‌ها، جلسه‌ای از این دوره رزرو کنید."]));
+    return f;
+  },
+};
+const canOpen = f => { try { return !!server.file(f.id); } catch { return false; } };
+const canManage = f => { try { return !!server.file(f.id, "manage"); } catch { return false; } };
+const SECRET = { pay: "demo-webhook-secret", bbb: "demo-bbb-secret", app: "demo-app-key" }; // public on purpose: they protect nothing here
+function joinUrl(b) {
+  const role = P.role === "student" ? "viewer" : "moderator", q = `fullName=${encodeURIComponent(PEOPLE[me()].n[0])}&meetingID=${b.code.toLowerCase()}&role=${role}&userID=${me()}`;
+  return `https://live.example.com/bigbluebutton/api/join?${q}&checksum=${sha("join" + q + SECRET.bbb)}`;
+}
+
+/* Classroom node: numbers move a little so the panel feels alive; they are simulated. */
+const node = { cpu: 34, ram: 41, users: 46, out: 58, over: false };
+const ALLOWED = ["pdf", "mp4", "mp3", "png", "jpg", "zip", "docx", "pptx"], BLOCKED = ["php", "phtml", "phar", "cgi", "pl", "py", "sh", "exe", "bat", "cmd", "js", "html", "htm", "svg", "htaccess", "asp", "aspx", "jsp"];
+function checkName(name, bytes) {
+  const parts = name.toLowerCase().split("."), ext = parts.at(-1);
+  if (parts.length < 2 || !ALLOWED.includes(ext) || parts.slice(1).some(x => BLOCKED.includes(x))) no(422, "FILE_TYPE_NOT_ALLOWED", `“${name}” was refused: this type of file is not allowed.`, `«${name}» رد شد: این نوع فایل مجاز نیست.`);
+  if (bytes < 1 || bytes > 2 ** 31) no(422, "FILE_TOO_LARGE", "The file is empty or larger than 2 GB.", "فایل خالی است یا از ۲ گیگابایت بزرگ‌تر است.");
+  return ext;
+}
+const MAGIC = { pdf: "25504446", png: "89504e47", jpg: "ffd8ff", zip: "504b", docx: "504b", pptx: "504b" };
+const CSV = v => { const t = String(v); return `"${(/^[=+\-@\t\r]/.test(t) ? "'" + t : t).replace(/"/g, '""')}"`; };
+function download(name, type, text) { const a = h("a", { href: URL.createObjectURL(new Blob([text], { type })), download: name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+function ics(b) {
+  const z = t => new Date(t).toISOString().replace(/[-:]|\.\d+/g, ""), esc = t => t.replace(/[\\;,]/g, "\\$&").replace(/\n/g, "\\n");
+  const fold = line => { const out = []; let cur = ""; for (const ch of line) { if (enc(cur + ch).length > 73) { out.push(cur); cur = " "; } cur += ch; } return [...out, cur].join("\r\n"); };
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//CadenceLearn//Demo//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "BEGIN:VEVENT", `UID:${b.code}@cadencelearn.example`, `DTSTAMP:${z(Date.now())}`, `DTSTART:${z(b.s)}`, `DTEND:${z(b.e)}`, "SUMMARY:" + esc(`${T(COURSES[b.course].t)} ${L("with", "با")} ${who(b.ins)}`), "DESCRIPTION:" + esc(L("Sample session from the CadenceLearn demo.", "جلسهٔ نمونه از دموی CadenceLearn.")), "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + esc(T(COURSES[b.course].t)), "TRIGGER:-PT1H", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].map(fold).join("\r\n") + "\r\n";
+}
+/* ---------- views ---------- */
+const VIEWS = [["overview", "home", ["Overview", "نمای کلی"]], ["calendar", "cal", ["Calendar", "تقویم و رزرو"]], ["classroom", "room", ["Live classroom", "کلاس آنلاین"]], ["messages", "sms", ["Messages", "پیامک و اعلان"]], ["files", "file", ["Course files", "فایل‌های دوره"]], ["wallet", "wallet", ["Wallet", "کیف پول"]], ["plan", "plan", ["Finishing a project", "تکمیل پروژه"]]];
+const U = { ins: "nima", course: "ielts", week: 0, sel: null, move: null, race: null, room: null, rec: false, tab: "queue", filter: "all", ups: [], links: {}, amount: 1000000, why: "node", ai: "summary", aiCourse: "ielts", quiz: {}, asks: [], insp: "log", diff: 0, spec: { cores: 8, ram: 16, net: 250, shared: "yes", classes: 3, people: 25, cams: 2 }, tpl: "session.reminder.1h" };
+let view = VIEWS.some(v => v[0] === location.hash.slice(1)) ? location.hash.slice(1) : "overview";
+const btn = (label, on, cls = "", props = {}) => h("button", { type: "button", cls: "btn " + cls, onclick: on, ...props }, label);
+const tag = (t, c = "") => h("span", { cls: "tag " + c }, t);
+const head = (t, d) => [h("h2", { cls: "h2" }, t), d && h("p", { cls: "muted" }, d)];
+const codeLink = (path, label) => h("a", { href: CODE + path, target: "_blank", rel: "noopener", cls: "small" }, label ?? L("Laravel code", "کد لاراول"));
+const stTag = st => tag(({ queued: L("Queued", "در صف"), sent: L("Sent", "ارسال شد"), retrying: L("Retrying", "تلاش دوباره"), failed: L("Failed", "ناموفق"), cancelled: L("Cancelled", "لغو شد"), confirmed: L("Confirmed", "قطعی") })[st], { sent: "ok", confirmed: "ok", failed: "bad", retrying: "warn", queued: "teal" }[st] || "");
+const mySessions = () => S.bookings.filter(b => P.role === "admin" || b.stu === me() || b.ins === me()).sort((a, b) => a.s - b.s);
+const upcoming = () => mySessions().filter(b => b.st === "confirmed" && b.e > Date.now());
+const joinable = b => b.st === "confirmed" && Date.now() > b.s - 10 * MIN && Date.now() < b.e;
+const go = (v, focus) => { view = v; history.replaceState(null, "", "#" + v); render(); scrollTo({ top: 0, behavior: "instant" }); if (focus) $("#main").focus({ preventScroll: true }); };
+const nodeState = () => node.over ? { cpu: 97, ram: 93, users: 212, out: 246 } : node;
+
+const V = {
+  overview() {
+    const next = upcoming()[0], up = upcoming(), st = nodeState();
+    const kpi = (label, val, v) => h("button", { type: "button", onclick: () => go(v, true) }, h("span", {}, label), h("b", {}, val));
+    const nodes = {
+      core: [L("Laravel application", "برنامهٔ لاراول"), L("Rules, permissions, money", "قوانین، دسترسی‌ها، پول"), L("Every rule lives here: who may book, what a session costs, who may open a file. Controllers stay thin, and each service has its own tests.", "همهٔ قوانین اینجاست: چه کسی رزرو می‌کند، جلسه چقدر هزینه دارد و چه کسی فایل را باز می‌کند. هر سرویس تست جدای خودش را دارد.")],
+      db: [L("MySQL or PostgreSQL", "پایگاه داده MySQL"), L("Locks and the ledger", "قفل رزرو و دفتر مالی"), L("Row locks make two requests for one slot wait in line. A unique rule and ledger triggers still hold if somebody forgets the lock.", "قفل ردیف باعث می‌شود دو درخواست برای یک ساعت پشت سر هم بررسی شوند. اگر کسی قفل را فراموش کند، قانون یکتایی و قفل دفتر مالی هنوز سر جایشان هستند.")],
+      queue: [L("Redis queue", "صف Redis"), L("Work that can wait", "کارهایی که عجله ندارند"), L("Texting a provider can take seconds. The booking page answers at once, and a worker sends the message with retries.", "پاسخ سامانهٔ پیامک ممکن است چند ثانیه طول بکشد. صفحهٔ رزرو فوری جواب می‌دهد و پیام جداگانه، با تلاش دوباره، ارسال می‌شود.")],
+      sms: [L("Pattern SMS", "پیامک خدماتی"), L("Kavenegar, or another provider", "کاوه‌نگار یا سامانهٔ دیگر"), L("Approved patterns travel on the service line, so class reminders also reach people who blocked promotional texts.", "پترن‌های تأییدشده از خط خدماتی ارسال می‌شوند؛ پس یادآوری کلاس به کسانی که پیامک تبلیغاتی را بسته‌اند هم می‌رسد.")],
+      media: [L("Private files", "فضای خصوصی فایل‌ها"), L("No public address", "بدون آدرس عمومی"), L("Files are never in the public folder. A link works for five minutes and for one signed-in person.", "فایل‌ها هیچ‌وقت در پوشهٔ عمومی نیستند. هر لینک پنج دقیقه و فقط برای یک کاربر کار می‌کند.")],
+      node: [L("BigBlueButton server", "سرور BigBlueButton"), L("Separate on purpose", "عمداً جدا"), L("Live video uses processor and network heavily, and BigBlueButton’s own guide asks for a dedicated server. If a class gets busy, bookings and payments stay fast.", "ویدئوی زنده پردازنده و شبکه را زیاد مصرف می‌کند و راهنمای رسمی BigBlueButton سرور اختصاصی می‌خواهد. با این کار اگر کلاسی شلوغ شود، رزرو و پرداخت کند نمی‌شوند.")],
+    };
+    return [
+      !P.toured && h("div", { cls: "banner" }, h("p", {}, L("New here? A four-step tour shows the important parts in one minute.", "تازه رسیده‌اید؟ یک گشت چهارمرحله‌ای، بخش‌های مهم را در یک دقیقه نشان می‌دهد.")), btn(L("Start tour", "شروع گشت"), () => tour(0), "pri"), btn(L("Not now", "فعلاً نه"), () => { P.toured = true; savePrefs(); render(); })),
+      h("section", { cls: "hero" }, h("h2", {}, L("Live classes, from the first booking to the recording.", "کلاس آنلاین، از رزرو تا فایل ضبط‌شده")),
+        h("p", {}, L("A working model of an online school: students and instructors share one calendar, classes run on the school’s own server, and every payment is counted once.", "نمونهٔ کارکردنی یک آموزشگاه آنلاین: هنرجو و مدرس یک تقویم مشترک دارند، کلاس‌ها روی سرور خود آموزشگاه برگزار می‌شوند و هر پرداخت فقط یک بار حساب می‌شود.")),
+        h("div", { cls: "row" }, btn(L("Try to double-book a class", "امتحان رزرو هم‌زمان"), () => { go("calendar"); race(); }, "pri"), h("a", { cls: "btn", href: REPO, target: "_blank", rel: "noopener" }, L("Read the Laravel code", "دیدن کد لاراول")))),
+      h("section", { cls: "kpis", "aria-label": L("Numbers now", "آمار لحظه‌ای") },
+        kpi(L("Upcoming sessions", "جلسه‌های پیش رو"), n(up.length), "calendar"),
+        kpi(P.role === "student" ? L("Wallet balance", "موجودی کیف پول") : L("Booked income", "درآمد رزروها"), money(P.role === "student" ? balance() : mySessions().filter(b => b.st === "confirmed").reduce((a, b) => a + b.price, 0)), "wallet"),
+        kpi(L("Classroom server load", "بار سرور کلاس"), n(st.cpu / 100, { style: "percent" }), "classroom"),
+        kpi(L("Messages in queue", "پیام‌های در صف"), n(S.jobs.filter(j => ["queued", "retrying"].includes(j.st) && (P.role !== "student" || j.stu === "sara")).length), "messages"),
+        kpi(L("Protected files", "فایل‌های محافظت‌شده"), n(S.files.length), "files")),
+      h("div", { cls: "cols" },
+        next ? h("section", { cls: "card next" }, h("span", { cls: "muted" }, joinable(next) ? L("Happening now", "در حال برگزاری") : L("Next session", "جلسهٔ بعدی")), h("h2", {}, T(COURSES[next.course].t)), h("p", { cls: "muted" }, `${P.role === "student" ? L("with ", "با ") + who(next.ins) : L("Student: ", "هنرجو: ") + who(next.stu)}${L(", ", "، ")}${when(next.s)}`),
+          h("div", { cls: "bars", "aria-hidden": "true" }, Array.from({ length: 42 }, (_, i) => h("i", { style: `height:${18 + 78 * Math.abs(Math.sin(i * .55) * Math.cos(i * .21))}%;opacity:${i < 42 * Math.min(1, Math.max(0, (Date.now() - next.s) / (next.e - next.s))) ? 1 : .38}` }))),
+          btn(joinable(next) ? L("Enter the classroom", "ورود به کلاس") : L("See it in the calendar", "دیدن در تقویم"), () => joinable(next) ? (go("classroom"), enter(next.code)) : go("calendar")))
+          : h("section", { cls: "card" }, head(L("No upcoming session", "جلسه‌ای در پیش نیست"), L("Choose a time in the calendar to book one.", "از تقویم یک زمان انتخاب و رزرو کنید.")), h("p", { cls: "mt" }, btn(L("Open the calendar", "باز کردن تقویم"), () => go("calendar"), "pri"))),
+        h("section", { cls: "card" }, h("h2", {}, L("After that", "جلسه‌های بعد")), up.length > 1 ? h("ul", { cls: "list" }, up.slice(1, 5).map(b => h("li", {}, cover(b.course), h("div", { cls: "g" }, h("b", {}, T(COURSES[b.course].t)), h("span", {}, when(b.s)))))) : h("p", { cls: "muted mt" }, L("Nothing else is planned.", "برنامهٔ دیگری ثبت نشده است.")))),
+      h("section", { cls: "card" }, head(L("How the parts fit together", "بخش‌ها چطور کنار هم کار می‌کنند"), L("Choose a part to see why it is there.", "هر بخش را انتخاب کنید تا دلیلش را ببینید.")),
+        h("div", { cls: "map" }, Object.entries(nodes).map(([k, [a, b]]) => h("button", { type: "button", cls: `node ${k === "core" ? "core" : ""} ${k === "node" ? "apart" : ""}`, "aria-pressed": String(U.why === k), onclick: () => { U.why = k; render(); } }, h("b", {}, a), h("span", {}, b)))),
+        h("div", { cls: "why", "aria-live": "polite" }, h("h3", {}, nodes[U.why][0]), h("p", { cls: "muted" }, nodes[U.why][2]))),
+    ];
+  },
+
+  calendar() {
+    const student = P.role === "student"; if (P.role === "instructor") U.ins = "nima";
+    if (COURSES[U.course].ins !== U.ins) U.course = Object.keys(COURSES).find(c => COURSES[c].ins === U.ins);
+    const start = weekStart() + U.week * 7 * DAY, now = Date.now(), sel = S.slots.find(x => x.id === U.sel && x.ins === U.ins), moving = U.move && S.bookings.find(b => b.code === U.move && b.st === "confirmed");
+    const field = (label, val, opts, on) => h("label", { cls: "f" }, label, h("select", { cls: "in", onchange: e => { on(e.target.value); render(); } }, opts.map(([v, t]) => h("option", { value: v, selected: v === val }, t))));
+    const day = i => {
+      const d0 = start + i * DAY, list = S.slots.filter(x => x.ins === U.ins && x.s >= d0 && x.s < d0 + DAY).sort((a, b) => a.s - b.s), noon = d0 + 12 * HOUR;
+      const free = [9, 10, 11, 14, 16, 17, 18, 19].map(x => d0 + x * HOUR).find(t => t > now && !list.some(x => x.s < t + HOUR && x.e > t));
+      return h("div", { cls: `day ${now >= d0 && now < d0 + DAY ? "today" : ""} ${!list.length && (student || !free) ? "none" : ""}` }, h("header", {}, fmt(noon, { weekday: fa() ? "long" : "short" }), h("b", {}, fmt(noon, { day: "numeric" })), fmt(noon, { month: fa() ? "long" : "short" })),
+        h("div", { cls: "sl" }, list.map(x => {
+          const b = bookingOf(x), mine = b && b.stu === "sara" && student, past = x.s < now && !b, see = b && !student;
+          const label = mine ? L("Yours", "جلسهٔ شما") : see ? who(b.stu) : b ? L("Taken", "پر شده") : past ? "" : null;
+          return h("button", { type: "button", cls: `slot ${mine ? "mine" : b ? "taken" : past ? "past" : ""}`, disabled: past || (b && student && !mine), "aria-pressed": b || past ? null : String(U.sel === x.id), "aria-label": `${dayName(x.s)} ${clock(x.s)} ${label ?? L("open", "آزاد")}`, onclick: () => { U.sel = x.id; render(); if (innerWidth <= 1180) $("#panel")?.scrollIntoView({ behavior: "smooth", block: "nearest" }); } }, clock(x.s), label && h("small", {}, label));
+        }), !student && free && h("button", { type: "button", cls: "slot add", "aria-label": L("Open a time on ", "باز کردن زمان در ") + dayName(free), onclick: () => api("POST", "/availability", () => server.open(U.ins, free), { body: { starts_at: new Date(free).toISOString(), minutes: 60 } }).then(r => r.ok && toast(L(`${clock(free)} is open for booking.`, `ساعت ${clock(free)} برای رزرو باز شد.`), 201)) }, "+")));
+    };
+    return [
+      h("section", { cls: "card" }, h("div", { cls: "row between" }, h("div", {}, head(student ? L("Book a session", "رزرو جلسه") : L("Teaching calendar", "تقویم مدرس"), student ? L("Outlined times are open. The instructor’s changes appear here at once.", "زمان‌های خط‌دار آزادند. هر تغییری که مدرس بدهد، همان لحظه اینجا دیده می‌شود.") : L("Press + to open a time. Choose a time to close it, or to move or cancel its session.", "با + یک زمان باز کنید. برای بستن زمان یا جابه‌جایی و لغو جلسه، روی آن بزنید."))),
+          h("div", { cls: "row" }, btn(icon("prev", "flip"), () => { U.week = 0; render(); }, "", { "aria-label": L("This week", "این هفته"), disabled: U.week === 0 }), h("b", { cls: "num" }, `${fmt(start + 12 * HOUR, { day: "numeric", month: "short" })} ${L("to", "تا")} ${fmt(start + 6 * DAY + 12 * HOUR, { day: "numeric", month: "short" })}`), btn(icon("next", "flip"), () => { U.week = 1; render(); }, "", { "aria-label": L("Next week", "هفتهٔ بعد"), disabled: U.week === 1 }))),
+        moving && h("div", { cls: "banner mt" }, h("p", {}, L(`Choose a new time for ${T(COURSES[moving.course].t)}.`, `زمان تازهٔ جلسهٔ ${T(COURSES[moving.course].t)} را انتخاب کنید.`)), btn(L("Keep the old time", "همان زمان قبلی بماند"), () => { U.move = null; render(); })),
+        h("div", { cls: "grid3 mt" }, field(L("Instructor", "مدرس"), U.ins, (P.role === "instructor" ? ["nima"] : ["nima", "leila", "omid"]).map(x => [x, who(x)]), v => { U.ins = v; U.sel = null; U.move = null; }), field(L("Course", "دوره"), U.course, Object.keys(COURSES).filter(c => COURSES[c].ins === U.ins).map(c => [c, T(COURSES[c].t)]), v => U.course = v), field(L("Time zone", "منطقهٔ زمانی"), P.tz, [["Asia/Tehran", L("Tehran", "تهران")], ["UTC", "UTC"], ["Europe/London", L("London", "لندن")]], v => { P.tz = v; savePrefs(); })),
+        h("div", { cls: "week" }, Array.from({ length: 7 }, (_, i) => day(i)))),
+      h("div", { cls: "cols" },
+        h("div", { cls: "stack", style: "gap:20px" }, V.race(), V.sessions()),
+        h("section", { cls: "card", id: "panel" }, V.panel(sel, moving))),
+    ];
+  },
+  panel(sel, moving) {
+    const c = COURSES[U.course], b = sel && bookingOf(sel), student = P.role === "student";
+    if (!sel) return [head(L("No time chosen", "زمانی انتخاب نشده"), L("Choose a time above to see the price and what happens next.", "یک زمان از تقویم بالا انتخاب کنید تا قیمت و مرحلهٔ بعد را ببینید."))];
+    const line = (a, x) => h("li", {}, h("span", { cls: "muted g" }, a), h("b", { cls: "num" }, x));
+    if (b) return [head(T(COURSES[b.course].t), when(b.s)), h("ul", { cls: "list" }, line(L("Student", "هنرجو"), who(b.stu)), line(L("Price", "قیمت"), money(b.price)), line(L("Code", "کد"), h("span", { cls: "mono" }, b.code))), h("div", { cls: "row" }, V.actions(b))];
+    if (moving) return [head(L("Move the session here?", "جلسه به این زمان منتقل شود؟"), when(sel.s)), h("p", { cls: "muted mt" }, L("Old reminders are cancelled and new ones are queued.", "یادآوری‌های قبلی لغو و یادآوری‌های تازه ثبت می‌شوند.")), h("p", { cls: "mt" }, btn(L("Move session", "جابه‌جایی جلسه"), () => api("PATCH", "/bookings/" + moving.code, () => server.reschedule(moving.code, sel.id), { body: { slot_id: sel.id } }).then(r => { if (r.ok) { U.move = U.sel = null; render(); toast(L("The session was moved.", "جلسه جابه‌جا شد."), 200); } }), "pri"))];
+    if (!student) return [head(L("Open time", "زمان آزاد"), when(sel.s)), h("p", { cls: "muted mt" }, L("Students can book this time now.", "هنرجوها همین حالا می‌توانند این زمان را رزرو کنند.")), h("p", { cls: "mt" }, btn(L("Close this time", "بستن این زمان"), () => api("DELETE", "/availability/" + sel.id, () => server.close(sel.id)).then(r => { if (r.ok) { U.sel = null; render(); toast(L("The time was closed.", "این زمان بسته شد."), 204); } }), "bad"))];
+    const key = U.key?.slot === sel.id + U.course ? U.key.key : (U.key = { slot: sel.id + U.course, key: rid(24) }).key;
+    return [head(T(c.t), `${when(sel.s)}${L(", with ", "، با ")}${who(sel.ins)}`), h("ul", { cls: "list" }, line(L("One hour, one to one", "یک ساعت، خصوصی"), money(c.price)), line(L("Wallet balance", "موجودی کیف پول"), money(balance())), line(L("After booking", "پس از رزرو"), money(balance() - c.price))),
+      btn(L("Book and pay from wallet", "رزرو و پرداخت از کیف پول"), () => api("POST", "/bookings", () => server.book("sara", sel.id, U.course, key), { key, body: { slot_id: sel.id, course_id: U.course, expected_price: c.price } }).then(r => { if (r.ok) { U.sel = null; const nb = S.bookings.find(x => x.code === r.res.data.code); render(); toast(L("Booked. Reminders are queued.", "رزرو شد و یادآوری‌ها در صف قرار گرفتند."), 201, [L("Add to calendar", "افزودن به تقویم"), () => saveIcs(nb)]); } }), "pri", { style: "width:100%" }),
+      h("p", { cls: "small muted mt" }, L("Free to cancel up to 24 hours before. Later, half is returned.", "تا ۲۴ ساعت قبل، لغو رایگان است. بعد از آن نصف مبلغ برمی‌گردد."))];
+  },
+  actions(b) {
+    const future = b.s > Date.now();
+    return [joinable(b) && btn(L("Enter", "ورود به کلاس"), () => { go("classroom"); enter(b.code); }, "pri"), future && btn(L("Calendar file", "فایل تقویم"), () => saveIcs(b), "", { "aria-label": L("Download calendar file (.ics)", "دریافت فایل تقویم (.ics)") }),
+      future && btn(L("Move", "جابه‌جایی"), () => { U.move = b.code; U.ins = b.ins; U.sel = null; if (view !== "calendar") view = "calendar"; render(); scrollTo({ top: 0, behavior: "smooth" }); }),
+      future && btn(L("Cancel", "لغو"), () => api("DELETE", "/bookings/" + b.code, () => server.cancel(b.code)).then(r => { if (r.ok) toast(L(`Cancelled. ${money(r.res.data.refunded)} was returned.`, `لغو شد و ${money(r.res.data.refunded)} برگشت.`), 200); }), "bad")];
+  },
+  sessions() {
+    const list = upcoming();
+    return h("section", { cls: "card" }, h("h2", {}, P.role === "student" ? L("My sessions", "جلسه‌های من") : L("Booked sessions", "جلسه‌های رزروشده")), list.length ? h("ul", { cls: "list" }, list.slice(0, 8).map(b => h("li", {}, cover(b.course), h("div", { cls: "g" }, h("b", {}, T(COURSES[b.course].t)), h("span", {}, when(b.s)), h("span", {}, P.role === "student" ? who(b.ins) : who(b.stu))), h("div", { cls: "row" }, V.actions(b))))) : h("p", { cls: "empty mt" }, L("No sessions yet.", "هنوز جلسه‌ای ندارید.")));
+  },
+  race() {
+    const r = U.race, lane = (id, x) => h("div", { cls: "lane" }, h("b", {}, who(id)), h("div", { cls: `track ${x?.c || ""}` }, h("i", { style: `width:${x?.w ?? 0}%` }), h("span", {}, x?.t ?? L("Ready", "آماده"))), h("span", {}, x?.st ? tag(x.st === 201 ? L("201 Booked", "۲۰۱ رزرو شد") : L("409 Refused", "۴۰۹ رد شد"), x.st === 201 ? "ok" : "bad") : ""));
+    return h("section", { cls: "card", id: "race" }, head(L("Two students, one time, the same moment", "دو هنرجو، یک ساعت، یک لحظه"), L("Two requests are sent for the same open time. The second waits for the lock and then gets a clear answer. Nobody pays for a place that is gone.", "دو درخواست برای یک زمان آزاد فرستاده می‌شود. دومی پشت قفل می‌ماند و بعد جواب روشن می‌گیرد. هیچ‌کس برای جای پرشده پول نمی‌دهد.")),
+      h("div", { cls: "lanes", "aria-live": "polite" }, lane("reza", r?.a), lane("mina", r?.b)), h("div", { cls: "row mt" }, btn(L("Send both requests", "ارسال هر دو درخواست"), race, "pri", { disabled: r?.busy }), codeLink("tests/Feature/ConcurrencyTest.php", L("The real test: six PHP processes", "تست واقعی با شش پردازش هم‌زمان"))));
+  },
+
+  classroom() {
+    const st = nodeState(), list = upcoming(), room = U.room && S.bookings.find(b => b.code === U.room && joinable(b));
+    const g = (label, val, max, text) => h("div", { cls: "gauge" }, h("div", { cls: "row between" }, h("span", {}, label), h("b", { cls: "num" }, text)), h("div", { cls: `meter ${val / max > .9 ? "hot" : val / max > .7 ? "warm" : ""}` }, h("i", { style: `width:${Math.min(100, val / max * 100)}%` })));
+    return [
+      node.over && h("div", { cls: "banner", role: "alert" }, h("p", {}, L("The classroom server is full. Bookings, payments, and files still work, and your place is kept.", "سرور کلاس پر شده است. رزرو، پرداخت و فایل‌ها کار می‌کنند و جای شما محفوظ است.")), btn(L("Try again", "تلاش دوباره"), () => { node.over = false; const x = list.find(joinable); x ? enter(x.code) : render(); }, "pri")),
+      room && V.room(room),
+      h("div", { cls: "cols" },
+        h("section", { cls: "card" }, head(L("Classrooms", "کلاس‌ها"), P.role === "student" ? L("You enter as a viewer. The instructor runs the room.", "شما به‌عنوان شرکت‌کننده وارد می‌شوید و مدرس کلاس را اداره می‌کند.") : L("You enter as a moderator and can record or end the class.", "شما به‌عنوان مدیر کلاس وارد می‌شوید و می‌توانید کلاس را ضبط یا تمام کنید.")),
+          h("ul", { cls: "list mt" }, list.slice(0, 5).map(b => h("li", {}, cover(b.course), h("div", { cls: "g" }, h("b", {}, T(COURSES[b.course].t)), h("span", {}, when(b.s))), joinable(b) && h("span", { cls: "tag bad live" }, L("Live", "زنده")), btn(P.role === "student" ? L("Enter as viewer", "ورود به کلاس") : L("Enter as moderator", "ورود با دسترسی مدیر"), () => enter(b.code), joinable(b) ? "pri" : ""))), !list.length && h("li", {}, L("No sessions.", "جلسه‌ای نیست."))),
+          h("h3", { cls: "mt" }, L("Recordings", "جلسه‌های ضبط‌شده")), S.recordings.length ? h("ul", { cls: "list" }, S.recordings.map(r => h("li", {}, cover(r.course), h("div", { cls: "g" }, h("b", {}, T(COURSES[r.course].t)), h("span", {}, when(r.at))), h("code", {}, r.id.slice(0, 14)), tag(L("Protected", "محافظت‌شده"), "ok")))) : h("p", { cls: "muted small" }, L("When BigBlueButton finishes a recording, it calls the platform and the recording appears here.", "وقتی BigBlueButton ضبط را آماده کند، به سایت خبر می‌دهد و فایل اینجا دیده می‌شود.")),
+          h("div", { cls: "row mt" }, btn(L("Send “recording ready”", "ارسال خبر «ضبط آماده شد»"), recording), btn(node.over ? L("Calm the server", "عادی کردن سرور") : L("Fill the server (503)", "پر کردن سرور (۵۰۳)"), () => { node.over = !node.over; if (node.over) { const x = S.bookings.find(joinable); if (x) enter(x.code); else render(); } else render(); }))),
+        h("section", { cls: "card stack" }, h("div", { cls: "row between" }, h("h2", { cls: "h2" }, L("Classroom server", "سرور کلاس")), h("span", { cls: "tag live " + (node.over ? "bad" : "ok") }, node.over ? L("Full", "پر") : L("Healthy", "سالم"))), g(L("Processor", "پردازنده"), st.cpu, 100, n(st.cpu / 100, { style: "percent" })), g(L("Memory", "حافظه"), st.ram, 100, n(st.ram / 100, { style: "percent" })), g(L("People online", "افراد آنلاین"), st.users, 200, n(st.users)), g(L("Sending", "ارسال شبکه"), st.out, 250, n(st.out) + L(" Mbit/s", " مگابیت")), h("p", { cls: "small muted" }, L("Simulated numbers. The class runs on its own server, so a busy lesson cannot slow the website.", "این اعداد شبیه‌سازی شده‌اند. کلاس روی سرور جدا اجرا می‌شود تا شلوغی آن سایت را کند نکند.")))),
+      V.fit(),
+    ];
+  },
+  room(b) {
+    const mod = P.role !== "student", person = (id, r, q) => h("li", {}, avatar(id), h("span", {}, who(id), h("small", {}, r, q)));
+    return h("section", { cls: "stack" }, h("div", { cls: "room" }, h("aside", {}, h("b", {}, L("In the room", "حاضران")), h("ul", { cls: "stack" }, person(b.ins, L("Moderator", "مدیر کلاس"), L(", good connection", "، اتصال خوب")), person(b.stu, L("Viewer", "شرکت‌کننده"), L(", good connection", "، اتصال خوب")))),
+      h("div", { cls: "board" }, h("div", { cls: "row between" }, h("b", {}, T(COURSES[b.course].t)), U.rec && h("span", { cls: "tag bad live" }, L("Recording", "در حال ضبط"))),
+        s("svg", { viewBox: "0 0 640 300", role: "img", "aria-label": L("Whiteboard with a lesson plan", "تختهٔ کلاس با طرح درس") }, s("rect", { width: 640, height: 300, fill: "#FAF9F6" }), LESSONS[b.course].seg.map(([, term], i) => s("g", {}, s("rect", { x: 36 + i * 148, y: 60 + (i % 2) * 74, width: 126, height: 66, rx: 10, fill: ["#E7F0EC", "#F8EFDD", "#EDE7E3", "#E4EAEE"][i], stroke: "#0F5C52", "stroke-width": 1.4 }), s("text", { x: 99 + i * 148, y: 98 + (i % 2) * 74, "text-anchor": "middle", "font-size": 15, "font-weight": 600, fill: "#14181F", "font-family": "inherit" }, T(term)), i < 3 && s("path", { d: `M${162 + i * 148} ${93 + (i % 2) * 74}q12 ${i % 2 ? -37 : 37} 22 ${i % 2 ? -74 : 74}`, fill: "none", stroke: "#B8822E", "stroke-width": 2 }))), s("path", { d: "M40 252q60-18 120 0t120 0", fill: "none", stroke: "#7A3B2E", "stroke-width": 3, "stroke-linecap": "round" })),
+        h("div", { cls: "row" }, mod && btn(U.rec ? L("Stop recording", "توقف ضبط") : L("Record", "ضبط کلاس"), () => { U.rec = !U.rec; render(); }, U.rec ? "on" : ""), btn(L("Leave", "خروج"), () => { U.room = null; render(); }), mod && btn(L("End class for everyone", "پایان کلاس برای همه"), () => { U.room = null; if (U.rec) { U.rec = false; recording(); } else { render(); toast(L("The class has ended.", "کلاس تمام شد.")); } }, "on")))),
+      h("div", {}, h("p", { cls: "small muted" }, L("The signed address made for you. Change any letter and BigBlueButton refuses it.", "آدرس امضاشده‌ای که فقط برای شما ساخته شده است. اگر یک حرفش عوض شود، BigBlueButton آن را نمی‌پذیرد.")), h("code", { cls: "url", dir: "ltr" }, joinUrl(b).replace(/(checksum=.{16}).+/, "$1…"))));
+  },
+  /* Numbers from the BigBlueButton 3.0 installation guide and FAQ. */
+  fit() {
+    const q = U.spec, out = q.classes * (q.cams * q.people * .25 + q.people * .04), all = q.classes * q.people, issues = [], warn = [];
+    if (q.cores < 8) issues.push(L(`${n(q.cores)} processor cores. The guide asks for 8.`, `${n(q.cores)} هستهٔ پردازنده دارد؛ راهنما ۸ هسته می‌خواهد.`));
+    if (q.ram < 16) issues.push(L(`${n(q.ram)} GB of memory. The guide asks for 16.`, `${n(q.ram)} گیگابایت حافظه دارد؛ راهنما ۱۶ گیگابایت می‌خواهد.`));
+    if (q.net < 250) issues.push(L(`${n(q.net)} Mbit/s network. The guide asks for 250 or more in both directions.`, `سرعت شبکه ${n(q.net)} مگابیت است؛ راهنما دست‌کم ۲۵۰ مگابیت در هر دو جهت می‌خواهد.`));
+    if (out > q.net * .7) issues.push(L(`Video and sound alone need about ${n(Math.round(out))} Mbit/s, which leaves too little room.`, `فقط صدا و تصویر حدود ${n(Math.round(out))} مگابیت لازم دارد و جای کافی باقی نمی‌ماند.`));
+    if (all > 200) issues.push(L(`${n(all)} people at once. One standard server is expected to hold about 200.`, `${n(all)} نفر هم‌زمان؛ از یک سرور استاندارد حدود ۲۰۰ نفر انتظار می‌رود.`));
+    if (q.shared === "yes") warn.push(L("The website is on the same server. The guide asks for a dedicated one, so plan a second small server for the website.", "سایت هم روی همین سرور است. راهنما سرور اختصاصی می‌خواهد؛ بهتر است برای سایت یک سرور کوچک جدا در نظر بگیرید."));
+    const kind = issues.length ? "bad" : warn.length ? "warn" : "ok", num = (k, label, max, min = 1) => h("label", { cls: "f" }, label, h("input", { cls: "in num", type: "number", id: "sp-" + k, min, max, value: q[k], onchange: e => { q[k] = Math.min(max, Math.max(min, Math.round(+e.target.value) || min)); render(); } }));
+    return h("section", { cls: "card", id: "fit" }, head(L("Is your server enough for live classes?", "سروری که خریده‌اید برای کلاس آنلاین کافی است؟"), L("Enter the server and your busiest hour. The limits come from the official BigBlueButton guide.", "مشخصات سرور و شلوغ‌ترین ساعت کلاس‌ها را وارد کنید. حدها از راهنمای رسمی BigBlueButton آمده‌اند.")),
+      h("div", { cls: "cols half mt" }, h("div", { cls: "grid2" }, num("cores", L("Processor cores", "هستهٔ پردازنده"), 256), num("ram", L("Memory (GB)", "حافظه (گیگابایت)"), 2048), num("net", L("Network (Mbit/s)", "شبکه (مگابیت بر ثانیه)"), 100000), h("label", { cls: "f" }, L("Website on the same server?", "سایت روی همین سرور است؟"), h("select", { cls: "in", onchange: e => { q.shared = e.target.value; render(); } }, [["yes", L("Yes", "بله")], ["no", L("No, separate", "نه، جداست")]].map(([v, t]) => h("option", { value: v, selected: v === q.shared }, t)))), num("classes", L("Classes at once", "کلاس‌های هم‌زمان"), 200), num("people", L("People in each", "نفر در هر کلاس"), 500), num("cams", L("Webcams in each", "وب‌کم روشن در هر کلاس"), 50, 0)),
+        h("div", { cls: "verdict " + kind, "aria-live": "polite" }, h("h3", {}, kind === "ok" ? L("Yes. It meets the guide.", "بله، با راهنما مطابق است.") : kind === "warn" ? L("Strong enough, with one condition.", "توانش کافی است، با یک شرط.") : L("Not yet. Change these first.", "هنوز نه. اول این‌ها را تغییر بدهید.")), h("ul", { cls: "stack", style: "gap:6px" }, [...issues, ...warn].map(x => h("li", {}, x))), h("p", { cls: "small" }, L(`Estimated sending: ${n(Math.round(out))} Mbit/s for ${n(all)} people, without screen sharing.`, `برآورد ارسال شبکه: ${n(Math.round(out))} مگابیت برای ${n(all)} نفر، بدون اشتراک صفحه.`)), h("p", { cls: "small" }, h("a", { href: "https://docs.bigbluebutton.org/administration/install/", target: "_blank", rel: "noopener" }, L("The official guide", "راهنمای رسمی")), L(". It also needs Ubuntu 22.04, a domain, and an SSL certificate.", " — اوبونتو ۲۲.۰۴، دامنه و گواهی SSL هم لازم است.")))));
+  },
+
+  messages() {
+    const list = S.jobs.filter(j => P.role === "admin" || j.stu === me() || (P.role === "instructor" && COURSES[j.course].ins === "nima")), rank = { retrying: 0, failed: 1, queued: 2, sent: 3, cancelled: 4 }, tp = TEMPLATES[U.tpl], admin = P.role === "admin";
+    const show = list.slice().sort((a, b) => rank[a.st] - rank[b.st] || (a.st === "sent" ? b.t - a.t : a.t - b.t)).slice(0, 14), retry = S.jobs.find(j => j.st === "retrying"), fill = t => t.replace("{name}", who("sara")).replace("{course}", T(COURSES.ielts.t)).replace("{date}", fmt(Date.now() + DAY, fa() ? { year: "numeric", month: "2-digit", day: "2-digit" } : { day: "numeric", month: "long" })).replace("{time}", digits("18:00"));
+    return [
+      h("section", { cls: "card" }, h("div", { cls: "row between" }, h("div", {}, head(L("Message queue", "صف پیامک"), admin ? L("Every text, its state, and the reason if it failed.", "همهٔ پیامک‌ها، وضعیت هرکدام و دلیل ناموفق شدن.") : L("Your messages. The school office can process and retry them.", "پیام‌های شما. دفتر آموزش می‌تواند آن‌ها را پردازش یا دوباره ارسال کند."))),
+        admin ? h("div", { cls: "row" }, btn(L("Send the next three", "ارسال سه پیام بعدی"), batch, "pri"), btn(L("Gateway says “slow down” (429)", "درگاه می‌گوید «آهسته‌تر» (۴۲۹)"), slowDown)) : btn(L("Switch to school office", "رفتن به نقش دفتر آموزش"), () => setRole("admin"))),
+        retry && h("div", { cls: "verdict warn mt" }, h("h3", {}, L("The gateway is busy. The message waits longer after each try.", "درگاه شلوغ است. پیام بعد از هر تلاش، بیشتر صبر می‌کند.")), h("div", { cls: "steps4" }, [30, 120, 600, 1800].map((x, i) => h("div", { cls: i === (retry.tries - 1) % 4 ? "on" : "" }, h("i", { style: `height:${[14, 26, 44, 66][i]}px` }), x < 60 ? L(`${x} s`, `${n(x)} ثانیه`) : L(`${x / 60} min`, `${n(x / 60)} دقیقه`))))),
+        h("div", { cls: "tw", tabindex: 0, role: "region", "aria-label": L("Message queue", "صف پیامک") }, h("table", {}, h("thead", {}, h("tr", {}, [L("Message", "پیام"), L("Student", "هنرجو"), L("Time", "زمان"), L("State", "وضعیت"), L("Tries", "تلاش"), ""].map(x => h("th", { scope: "col" }, x || h("span", { cls: "sr" }, L("Action", "عملیات")))))), h("tbody", {}, show.map(j => h("tr", {}, h("td", {}, T(TEMPLATES[j.tpl].n)), h("td", {}, who(j.stu)), h("td", { cls: "num" }, fmt(j.t, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false })), h("td", {}, stTag(j.st), j.err && j.st !== "sent" && h("code", { style: "margin-inline-start:8px" }, j.err)), h("td", { cls: "num" }, n(j.tries)), h("td", {}, admin && ["failed", "retrying"].includes(j.st) && btn(L("Send again", "ارسال دوباره"), () => api("POST", `/notifications/${j.id}/retry`, () => { j.st = "queued"; j.t = Date.now(); j.err = null; return [202, { status: "queued" }]; }).then(() => toast(L("The message is back in the queue.", "پیام به صف برگشت."), 202)))))))))),
+      h("div", { cls: "cols half" },
+        h("section", { cls: "card stack" }, h("div", {}, head(L("What the student receives", "متنی که به دست هنرجو می‌رسد"), L("The text is approved once in the SMS panel. The code sends only the changing parts.", "متن یک بار در پنل پیامک تأیید می‌شود. کد فقط بخش‌های متغیر را می‌فرستد."))), h("label", { cls: "f" }, L("Pattern", "پترن"), h("select", { cls: "in", onchange: e => { U.tpl = e.target.value; render(); } }, Object.entries(TEMPLATES).map(([k, x]) => h("option", { value: k, selected: k === U.tpl }, T(x.n))))), h("p", { cls: "sms" }, fill(T(tp.x))), h("p", {}, h("code", {}, tp.p))),
+        h("section", { cls: "card stack" }, h("div", {}, head(L("Why patterns, not ordinary SMS", "چرا پترن و نه پیامک معمولی"))), h("ul", { cls: "stack" }, [L("Patterns travel on the service line. They also arrive when promotional texts are blocked.", "پترن از خط خدماتی می‌رود و به شماره‌هایی که پیامک تبلیغاتی را بسته‌اند هم می‌رسد."), L("Kavenegar does not accept a space inside a code. The service class fixes names and dates before sending.", "کاوه‌نگار فاصله را داخل کد نمی‌پذیرد. کلاس ارسال، نام و تاریخ را پیش از فرستادن اصلاح می‌کند."), L("If a class is moved or cancelled, its old reminders are cancelled in the same step.", "اگر کلاس جابه‌جا یا لغو شود، یادآوری‌های قبلی در همان لحظه لغو می‌شوند."), L("A wrong number is not retried. A busy gateway is.", "شمارهٔ اشتباه دوباره امتحان نمی‌شود؛ درگاه شلوغ چرا.")].map(x => h("li", { cls: "row", style: "flex-wrap:nowrap;align-items:flex-start" }, icon("check"), h("span", {}, x)))), codeLink("app/Services/PatternSmsService.php"))),
+    ];
+  },
+
+  files() {
+    const upl = P.role !== "student", now = Date.now();
+    return [
+      h("section", { cls: "card" }, head(L("Upload course files", "بارگذاری فایل‌های دوره"), upl ? L("Choose many files at once. Each one is sent in small parts, so a lost connection continues where it stopped.", "چند فایل را یک‌جا انتخاب کنید. هر فایل تکه‌تکه ارسال می‌شود و با قطع اینترنت، از همان‌جا ادامه پیدا می‌کند.") : L("Only instructors upload files. Switch the role to try it.", "بارگذاری فقط برای مدرس است. برای امتحان، نقش را عوض کنید.")),
+        upl ? h("div", { cls: "drop mt", id: "drop", ondragover: e => { e.preventDefault(); e.currentTarget.classList.add("over"); }, ondragleave: e => e.currentTarget.classList.remove("over"), ondrop: e => { e.preventDefault(); e.currentTarget.classList.remove("over"); pick([...e.dataTransfer.files]); } }, icon("up"), h("b", {}, L("Drop files here", "فایل‌ها را اینجا رها کنید")), h("p", { cls: "small muted" }, L("PDF, video, audio, images, Word, PowerPoint, and ZIP, up to 2 GB. Your files stay on your device; the upload is simulated.", "پی‌دی‌اف، ویدئو، صدا، تصویر، ورد، پاورپوینت و زیپ تا ۲ گیگابایت. فایل شما از دستگاهتان خارج نمی‌شود؛ بارگذاری شبیه‌سازی است.")),
+          h("div", { cls: "row", style: "justify-content:center" }, btn(L("Choose files", "انتخاب فایل"), () => $("#pick").click(), "pri"), btn(L("Use sample files", "فایل‌های نمونه"), () => pick([{ name: "speaking-part-3.mp4", size: 186 * 1048576 }, { name: "vocabulary-list.pdf", size: 3.2 * 1048576 }, { name: "pronunciation.mp3", size: 24 * 1048576 }, { name: "homework.docx", size: 820 * 1024 }])), btn(L("Try shell.php", "امتحان shell.php"), danger, "bad")), h("input", { type: "file", id: "pick", multiple: true, cls: "sr", tabindex: -1, "aria-label": L("Choose files", "انتخاب فایل"), onchange: e => { pick([...e.target.files]); e.target.value = ""; } }))
+          : h("div", { cls: "row mt" }, btn(L("Switch to instructor", "رفتن به نقش مدرس"), () => setRole("instructor"), "pri")),
+        h("div", { id: "ups" }, U.ups.map(upRow))),
+      h("section", { cls: "card" }, head(L("Course library", "کتابخانهٔ دوره‌ها"), L("Links work for five minutes and for one person. Students open only the courses they have booked.", "هر لینک پنج دقیقه و برای یک نفر کار می‌کند. هنرجو فقط فایل دوره‌هایی را باز می‌کند که رزرو کرده است.")),
+        h("ul", { cls: "list mt" }, S.files.slice().sort((a, b) => b.at - a.at).map(f => {
+          const link = U.links[me() + f.id], live = link && link.exp > now;
+          return h("li", {}, cover(f.course), h("div", { cls: "g" }, h("b", { dir: "ltr" }, f.name), h("span", {}, `${T(COURSES[f.course].t)}${L(", ", "، ")}${size(f.size)}`)), !canOpen(f) && tag(L("Locked", "قفل"), ""), live && h("span", { cls: "tag ok" }, icon("lock"), h("span", { cls: "num", "data-exp": link.exp }, mmss(link.exp - now))), link && !live && tag(L("Link expired", "لینک منقضی شد"), "warn"),
+            btn(live ? L("Open", "باز کردن") : link ? L("New link", "لینک تازه") : L("Get link", "دریافت لینک"), () => live ? openFile(f, link) : getLink(f), live ? "pri" : ""), btn(L("Delete", "حذف"), () => api("DELETE", "/files/" + f.id, () => { server.file(f.id, "manage"); S.files = S.files.filter(x => x !== f); return [204, null]; }).then(r => r.ok && toast(L("The file was deleted.", "فایل حذف شد."), 204)), "bad", { "aria-label": L("Delete ", "حذف ") + f.name }),
+            live && h("code", { cls: "url", style: "flex-basis:100%" }, link.url));
+        }))),
+    ];
+  },
+
+  wallet() {
+    if (P.role !== "student") {
+      const list = mySessions().filter(b => b.st === "confirmed"), by = Object.keys(COURSES).map(c => [c, list.filter(b => b.course === c)]).filter(x => x[1].length);
+      return [h("section", { cls: "card" }, head(P.role === "admin" ? L("Booked income", "درآمد رزروها") : L("Your booked income", "درآمد رزروهای شما"), L("Student wallets are private. This page shows only confirmed sessions.", "کیف پول هنرجو خصوصی است. اینجا فقط جلسه‌های قطعی دیده می‌شوند.")), h("p", { cls: "bal mt" }, money(list.reduce((a, b) => a + b.price, 0))), h("ul", { cls: "list mt" }, by.map(([c, l]) => h("li", {}, cover(c), h("div", { cls: "g" }, h("b", {}, T(COURSES[c].t)), h("span", {}, L(`${n(l.length)} sessions`, `${n(l.length)} جلسه`))), h("b", { cls: "num" }, money(l.reduce((a, b) => a + b.price, 0)))))), h("p", { cls: "mt" }, btn(L("Switch to student wallet", "دیدن کیف پول هنرجو"), () => setRole("student"))))];
+    }
+    const rows = S.ledger.slice().reverse(), pts = S.ledger.slice(-14).map(x => x.after), max = Math.max(...pts, 1), name = { topup: L("Top-up", "افزایش موجودی"), booking: L("Session", "هزینهٔ جلسه"), refund: L("Refund", "بازگشت وجه") }, okLedger = S.ledger.reduce((a, x) => (a.sum += x.amount, a.ok &&= a.sum === x.after, a), { sum: 0, ok: true }).ok;
+    return [
+      h("div", { cls: "cols" }, h("section", { cls: "card" }, h("span", { cls: "muted" }, L("Balance", "موجودی")), h("p", { cls: "bal", id: "bal" }, money(balance())), s("svg", { viewBox: "0 0 300 56", style: "width:100%;height:56px;display:block;margin:12px 0", preserveAspectRatio: "none", "aria-hidden": "true" }, pts.map((v, i) => s("rect", { x: i * 300 / pts.length + 2, width: 300 / pts.length - 4, y: 54 - 50 * v / max, height: Math.max(2, 50 * v / max), rx: 2, fill: "var(--teal)", opacity: i === pts.length - 1 ? 1 : .32 }))),
+        h("h3", {}, L("Top up", "افزایش موجودی")), h("div", { cls: "chips", style: "margin:8px 0 12px" }, [500000, 1000000, 2500000].map(a => h("button", { type: "button", cls: "chip", "aria-pressed": String(U.amount === a), onclick: () => { U.amount = a; render(); } }, money(a)))), btn(L("Go to payment", "رفتن به پرداخت"), topUp, "pri"), !fa() && h("p", { cls: "small muted mt" }, "Dollar prices use a fixed sample rate. The system stores whole tomans.")),
+        h("section", { cls: "card stack" }, h("div", {}, head(L("Try to break it", "امتحانش کنید"), L("These are the mistakes that cost real platforms money.", "این‌ها همان خطاهایی هستند که برای سایت‌های واقعی هزینه می‌سازند."))),
+          h("div", { cls: "stack" }, h("div", {}, btn(L("Send the last payment notice again", "ارسال دوبارهٔ خبر آخرین پرداخت"), replay), h("p", { cls: "small muted" }, L("Gateways repeat notices. The balance must not change.", "درگاه‌ها گاهی یک خبر را چند بار می‌فرستند. موجودی نباید تغییر کند."))), h("div", {}, btn(L("Forge a payment notice", "ارسال خبر پرداخت جعلی"), () => hook({ forged: true })), h("p", { cls: "small muted" }, L("Without the secret, the signature is wrong and the answer is 401.", "بدون کلید محرمانه، امضا غلط است و پاسخ ۴۰۱ می‌گیرد."))), h("div", {}, btn(L("Book above the balance", "رزرو بیشتر از موجودی"), overdraft), h("p", { cls: "small muted" }, L("The answer is 402, and nothing is half-saved.", "پاسخ ۴۰۲ است و هیچ چیز نصفه ثبت نمی‌شود."))))),
+      ),
+      h("section", { cls: "card" }, h("div", { cls: "row between" }, h("div", {}, head(L("Ledger", "دفتر مالی"), L("Rows are only added, never edited. A correction is a new row.", "ردیف‌ها فقط اضافه می‌شوند و تغییر نمی‌کنند. هر اصلاح یک ردیف تازه است."))), h("div", { cls: "row" }, tag(okLedger ? L("Balance matches every row", "موجودی با همهٔ ردیف‌ها می‌خواند") : L("Mismatch", "مغایرت"), okLedger ? "ok" : "bad"), btn([icon("down"), L("Excel file (CSV)", "فایل اکسل (CSV)")], exportCsv))),
+        h("div", { cls: "tw", tabindex: 0, role: "region", "aria-label": L("Ledger", "دفتر مالی") }, h("table", {}, h("thead", {}, h("tr", {}, [L("Time", "زمان"), L("Type", "نوع"), L("Amount", "مبلغ"), L("Balance after", "موجودی پس از آن"), L("Reference", "شناسه"), L("Request key", "کلید درخواست")].map((x, i) => h("th", { scope: "col", cls: i === 2 || i === 3 ? "n" : "" }, x)))), h("tbody", {}, rows.map(x => h("tr", {}, h("td", { cls: "num" }, fmt(x.at, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false })), h("td", {}, name[x.type]), h("td", { cls: "n num " + (x.amount > 0 ? "pos" : "neg") }, money(x.amount, true)), h("td", { cls: "n num" }, money(x.after)), h("td", {}, h("code", {}, x.ref)), h("td", {}, h("code", {}, x.key.length > 24 ? x.key.slice(0, 22) + "…" : x.key)))))))),
+    ];
+  },
+
+  plan() {
+    const item = (a, b, label, on) => h("li", {}, h("b", {}, a), h("span", { cls: "muted" }, b), btn(label, on));
+    const phases = [
+      [L("Copy first", "اول نسخهٔ پشتیبان"), L("A full backup of code, database, and files, restored once on another machine to prove that it works.", "پشتیبان کامل از کد، پایگاه داده و فایل‌ها؛ و یک بار بازگرداندن آن روی سیستم دیگر تا مطمئن شویم سالم است.")],
+      [L("Read before writing", "خواندن پیش از نوشتن"), L("Laravel and package versions, routes, database, scheduled jobs, and error logs. You get a short report: what is healthy, what is risky, and what is missing.", "نسخهٔ لاراول و بسته‌ها، مسیرها، پایگاه داده، کارهای زمان‌بندی‌شده و گزارش خطاها. نتیجه یک گزارش کوتاه است: چه چیزی سالم است، چه چیزی خطر دارد و چه چیزی ناقص است.")],
+      [L("A safe copy to work on", "نسخهٔ آزمایشی جدا"), L("A staging site with test payment and SMS settings. The live site is not touched while features are built.", "یک سایت آزمایشی با پرداخت و پیامک تستی. تا وقتی بخش‌ها ساخته می‌شوند، کسی به سایت اصلی دست نمی‌زند.")],
+      [L("One part at a time", "هر بار یک بخش"), L("Calendar and booking first, then messages, then file uploads. Each part gets tests, goes to staging, and you try it before it goes live.", "اول تقویم و رزرو، بعد پیامک، بعد بارگذاری فایل. هر بخش تست دارد، روی نسخهٔ آزمایشی می‌رود و پیش از انتشار خودتان امتحانش می‌کنید.")],
+      [L("The classroom server", "سرور کلاس آنلاین"), L("Check the server, install BigBlueButton, connect it with signed links, and run a trial class with real people before the first paid one.", "بررسی سرور، نصب BigBlueButton، اتصال با لینک امضاشده و یک کلاس آزمایشی با افراد واقعی، پیش از اولین کلاس پولی.")],
+      [L("Go live and look after it", "انتشار و نگهداری"), L("Release at a quiet hour with a way back, daily backups, error alerts, and written notes, so the project never depends on one person’s memory.", "انتشار در ساعت خلوت با راه برگشت، پشتیبان روزانه، هشدار خطا و مستندات نوشته‌شده؛ تا پروژه به حافظهٔ یک نفر وابسته نباشد.")],
+    ];
+    return [
+      h("section", { cls: "hero" }, h("h2", {}, L("Is your Laravel platform half finished? This is how the rest gets done.", "سایت لاراولی شما نیمه‌کاره مانده؟ ادامهٔ راه این است.")), h("p", {}, L("These parts are often left until the end. Each one works in this demo, with its Laravel code and tests in the repository.", "این‌ها معمولاً برای آخر کار می‌مانند. هر بخش در این دمو کار می‌کند و کد لاراول و تست‌هایش در مخزن هست."))),
+      h("section", { cls: "card" }, h("h2", {}, L("The parts that are usually left", "بخش‌هایی که معمولاً می‌مانند")), h("ul", { cls: "map2 mt" },
+        item(L("Booking calendar for students and instructors", "تقویم رزرو کاربر و تقویم مدرس"), L("Shared times, moving and cancelling, refunds, no double booking, Jalali dates.", "زمان‌های مشترک، جابه‌جایی و لغو، بازگشت وجه، بدون رزرو تکراری و با تاریخ شمسی."), L("Open calendar", "دیدن تقویم"), () => go("calendar", true)),
+        item(L("Live classes on your own server", "کلاس آنلاین روی سرور خودتان"), L("BigBlueButton with signed links, recordings, and a check of your server.", "BigBlueButton با لینک امضاشده، ضبط جلسه و بررسی توان سرور."), L("Open classroom", "دیدن کلاس"), () => go("classroom", true)),
+        item(L("SMS and notifications", "سامانهٔ پیامکی و اعلان‌ها"), L("Pattern messages, reminders before class, retries, and a list of failures.", "پیامک پترن‌دار، یادآوری پیش از کلاس، تلاش دوباره و فهرست خطاها."), L("Open messages", "دیدن پیامک‌ها"), () => go("messages", true)),
+        item(L("Several files at once from instructors", "بارگذاری چند فایل از سمت مدرس"), L("Pause and resume, content checks, and links that expire.", "توقف و ادامه، بررسی محتوای فایل و لینک‌های زمان‌دار."), L("Open files", "دیدن فایل‌ها"), () => { setRole("instructor", true); go("files", true); }),
+        item(L("Wallet and payments", "کیف پول و پرداخت"), L("One ledger, repeated notices ignored, and gateway checks on the server.", "یک دفتر مالی، بی‌اثر کردن خبرهای تکراری و تأیید پرداخت از سمت سرور."), L("Open wallet", "دیدن کیف پول"), () => { setRole("student", true); go("wallet", true); }),
+        item(L("AI help for lessons", "دستیار هوش مصنوعی درس"), L("Summary, quiz, and answers that name the lesson and minute.", "خلاصه، آزمون و پاسخ‌هایی که درس و دقیقه را نشان می‌دهند."), L("Open assistant", "باز کردن دستیار"), () => assistant("ielts")))),
+      h("div", { cls: "cols" }, h("section", { cls: "card" }, head(L("Taking over code that somebody else wrote", "تحویل گرفتن کدی که دیگران نوشته‌اند"), L("The order matters more than the speed.", "ترتیب کار از سرعت مهم‌تر است.")), h("ol", { cls: "phase mt" }, phases.map(([a, b]) => h("li", {}, h("div", {}, h("h3", {}, a), h("p", { cls: "muted" }, b)))))),
+        h("section", { cls: "card stack" }, h("h2", { cls: "h2" }, L("What is real here", "چه چیزی واقعی است")), h("p", {}, L("The Laravel code runs and its tests can be repeated by anyone. They include six processes booking one slot at the same moment.", "کد لاراول اجرا می‌شود و هر کسی می‌تواند تست‌ها را تکرار کند؛ از جمله شش پردازش که هم‌زمان یک ساعت را رزرو می‌کنند.")), h("p", { cls: "muted" }, L("This page runs in your browser and imitates that code. No real payment, text message, or class is connected.", "این صفحه در مرورگر شما اجرا می‌شود و رفتار همان کد را نشان می‌دهد. به پرداخت، پیامک یا کلاس واقعی وصل نیست.")), h("div", { cls: "row" }, h("a", { cls: "btn pri", href: REPO, target: "_blank", rel: "noopener" }, L("Open the repository", "باز کردن مخزن گیت‌هاب")), h("a", { cls: "btn", href: REPO + "/actions", target: "_blank", rel: "noopener" }, L("Test results", "نتیجهٔ تست‌ها"))), h("p", { cls: "small" }, h("a", { href: `${REPO}/blob/main/docs/${fa() ? "takeover.fa.md" : "takeover.md"}`, target: "_blank", rel: "noopener" }, L("Server and handover guide", "راهنمای سرور و تحویل پروژه"))))),
+    ];
+  },
+};
+/* ---------- actions ---------- */
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+let toastTimer;
+function toast(text, st, action) {
+  const box = $("#toast"); box.replaceChildren(h("div", { cls: "toast" }, st && h("span", { cls: "st" }, digits(st)), h("span", {}, text), action && btn(action[0], () => { action[1](); box.hidePopover?.(); })));
+  try { box.hidePopover(); box.showPopover(); } catch { /* older browser: it is simply part of the page */ }
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { try { box.hidePopover(); } catch { /* same */ } box.replaceChildren(); }, action ? 8000 : 5000);
+}
+const saveIcs = b => { download(`${b.code}.ics`, "text/calendar;charset=utf-8", ics(b)); toast(L("The calendar file was saved.", "فایل تقویم ذخیره شد.")); };
+function setRole(r, quiet) { P.role = r; U.sel = U.move = U.room = null; U.rec = false; savePrefs(); render(); if (!quiet) toast(({ student: L("You are now the student.", "حالا در نقش هنرجو هستید."), instructor: L("You are now the instructor.", "حالا در نقش مدرس هستید."), admin: L("You are now the school office.", "حالا در نقش دفتر آموزش هستید.") })[r]); }
+async function race() {
+  if (U.race?.busy) return;
+  const slot = S.slots.find(x => x.s > Date.now() + 2 * DAY && !bookingOf(x) && !S.bookings.some(b => ["reza", "mina"].includes(b.stu) && b.st === "confirmed" && b.s < x.e && b.e > x.s)); if (!slot) return toast(L("No open time is left. Reset the demo data.", "زمان آزادی نمانده است. داده‌های دمو را از نو بسازید."));
+  const course = Object.keys(COURSES).find(c => COURSES[c].ins === slot.ins), body = { slot_id: slot.id, course_id: course }, step = (a, b, busy = true) => { U.race = { a, b, busy }; render(); };
+  if (view === "calendar") setTimeout(() => $("#race")?.scrollIntoView({ block: "center", behavior: "smooth" }), 30);
+  step({ w: 22, t: L("Request sent", "درخواست رسید") }, { w: 20, t: L("Request sent", "درخواست رسید") }); await sleep(650);
+  step({ w: 60, t: L("Holds the lock", "قفل را گرفت") }, { w: 34, c: "wait", t: L("Waiting for the lock", "پشت قفل منتظر است") }); await sleep(900);
+  await api("POST", "/bookings", () => server.book("reza", slot.id, course, rid(24)), { key: rid(24), body, ms: 41 });
+  step({ w: 100, c: "done", t: L("Booked and paid", "رزرو و پرداخت شد"), st: 201 }, { w: 62, c: "wait", t: L("Lock is free, checking again", "قفل باز شد؛ بررسی دوباره") }); await sleep(800);
+  await api("POST", "/bookings", () => server.book("mina", slot.id, course, rid(24)), { key: rid(24), body, ms: 87, quiet: true });
+  step(U.race.a, { w: 100, c: "no", t: L("Time taken, not charged", "پر شده بود؛ پولی کم نشد"), st: 409 }, false);
+}
+async function enter(code) { const r = await api("POST", `/bookings/${code}/join`, () => server.join(code), { body: {} }); if (r.ok) { U.room = code; render(); scrollTo({ top: 0, behavior: "smooth" }); } }
+function recording() {
+  const b = S.bookings.find(x => x.st === "confirmed" && x.stu === "sara" && x.s < Date.now()) ?? S.bookings[0], id = sha(b.code) + "-" + b.s, b64 = t => btoa(t).replace(/=+$/, "").replace(/\+/g, "-").replace(/\//g, "_"), first = !S.recordings.some(r => r.id === id);
+  api("POST", "/webhooks/recording-ready", () => { if (first) { S.recordings.push({ id, course: b.course, at: b.s }); note("system", `The recording of ${COURSES[b.course].t[0]} is ready.`, `فایل ضبط‌شدهٔ ${COURSES[b.course].t[1]} آماده است.`, "classroom"); S.jobs.push({ id: S.jobs.length + 1, code: b.code, stu: b.stu, course: b.course, s: b.s, tpl: "recording.ready", t: Date.now(), st: "queued", tries: 0 }); } return [204, null]; }, { body: { signed_parameters: `${b64('{"typ":"JWT","alg":"HS256"}')}.${b64(JSON.stringify({ meeting_id: b.code.toLowerCase(), record_id: id }))}.…` } })
+    .then(() => toast(first ? L("The recording was added, and a message is queued.", "ضبط اضافه شد و پیامکش در صف قرار گرفت.") : L("The same notice again. Nothing was added twice.", "همان خبر دوباره رسید. چیزی تکراری ثبت نشد."), 204));
+}
+async function batch() {
+  const list = S.jobs.filter(j => ["queued", "retrying"].includes(j.st)).sort((a, b) => a.t - b.t).slice(0, 3); if (!list.length) return toast(L("The queue is empty.", "صف خالی است."));
+  for (const j of list) await api("POST", "/_worker/sms", () => { j.st = "sent"; j.tries++; j.err = null; j.t = Math.min(j.t, Date.now()); return [200, { template: j.tpl, provider: "kavenegar (simulated)", message_id: rid(8) }]; }, { body: { pattern: TEMPLATES[j.tpl].p } });
+  toast(L(`${n(list.length)} messages were sent (simulated).`, `${n(list.length)} پیام ارسال شد (شبیه‌سازی).`), 200);
+}
+function slowDown() { const j = S.jobs.find(x => x.st === "retrying") ?? S.jobs.find(x => x.st === "queued"); if (!j) return toast(L("The queue is empty.", "صف خالی است.")); const wait = [30, 120, 600, 1800][j.tries % 4]; api("POST", "/_worker/sms", () => { j.st = "retrying"; j.tries++; j.err = "gateway busy (429)"; no(429, "GATEWAY_BUSY", "The SMS gateway is busy. The message waits and is tried again.", "درگاه پیامک شلوغ است. پیام صبر می‌کند و دوباره امتحان می‌شود.", { retry_after: wait }); }, { body: { pattern: TEMPLATES[j.tpl].p } }); }
+
+/* uploads: names and first bytes are really checked, the transfer is simulated */
+const CHUNK = 5 * 1048576;
+async function pick(files) {
+  const course = P.role === "instructor" ? "ielts" : U.course;
+  await Promise.all(files.slice(0, 12).map(async f => {
+    const r = await api("POST", `/courses/${course}/files`, () => { checkName(f.name, f.size); return [201, { data: { id: rid(10).toLowerCase(), chunk_count: Math.ceil(f.size / CHUNK), chunk_bytes: CHUNK } }]; }, { body: { name: f.name, size: f.size } });
+    if (!r.ok) return;
+    const up = { id: r.res.data.id, name: f.name, size: f.size, total: r.res.data.chunk_count, done: 0, st: "up", course, file: f instanceof File ? f : null }; U.ups.push(up); $("#ups")?.append(upRow(up)); transfer(up);
+  }));
+}
+async function transfer(up) {
+  while (up.done < up.total && up.st === "up") { await sleep(60 + Math.random() * 110); if (up.st !== "up") return; up.done += up.total > 60 ? Math.min(3, up.total - up.done) : 1; paintUp(up); }
+  if (up.st !== "up") return; up.st = "check"; paintUp(up); await sleep(350);
+  const need = MAGIC[up.name.toLowerCase().split(".").pop()], start = up.file && need ? hex(new Uint8Array(await up.file.slice(0, 8).arrayBuffer())) : need;
+  const r = await api("POST", `/files/${up.id}/complete`, () => { if (need && !start.startsWith(need)) no(422, "CONTENT_MISMATCH", `“${up.name}” was refused: its content does not match its name.`, `«${up.name}» رد شد: محتوای فایل با نامش نمی‌خواند.`); S.files.push({ id: up.id, course: up.course, name: up.name, size: up.size, sha: sha(up.name + up.size), at: Date.now() }); return [200, { data: { id: up.id, chunks: up.total, ready: true } }]; });
+  up.st = r.ok ? "ready" : "bad"; paintUp(up); if (r.ok) setTimeout(() => { U.ups = U.ups.filter(x => x !== up); $("#up-" + up.id)?.remove(); }, 2500);
+}
+const upRow = up => h("div", { cls: "up", id: "up-" + up.id }, upInner(up));
+const paintUp = up => $("#up-" + up.id)?.replaceChildren(...upInner(up));
+const upInner = up => [h("div", { cls: "row between" }, h("b", { dir: "ltr" }, up.name), h("div", { cls: "row" }, h("span", { cls: "small muted num" }, up.st === "ready" ? L("Ready", "آماده") : up.st === "check" ? L("Checking content", "بررسی محتوا") : up.st === "bad" ? L("Refused", "رد شد") : L(`part ${n(up.done)} of ${n(up.total)}`, `تکهٔ ${n(up.done)} از ${n(up.total)}`)), ["up", "paused"].includes(up.st) && btn(up.st === "up" ? L("Pause", "توقف") : L("Resume", "ادامه"), () => { up.st = up.st === "up" ? "paused" : "up"; paintUp(up); if (up.st === "up") transfer(up); }))), h("div", { cls: "meter " + (up.st === "bad" ? "hot" : up.st === "paused" ? "warm" : ""), role: "progressbar", "aria-label": up.name, "aria-valuenow": Math.round(up.done / up.total * 100), "aria-valuemin": 0, "aria-valuemax": 100 }, h("i", { style: `width:${up.done / up.total * 100}%` }))];
+const danger = () => api("POST", "/courses/ielts/files", () => { checkName("shell.php", 1337); }, { body: { name: "shell.php", size: 1337 } });
+const getLink = f => api("POST", `/files/${f.id}/link`, () => { server.file(f.id); const exp = Date.now() + 5 * MIN, base = `https://learn.example.com/api/v1/files/${f.id}/download?expires=${Math.floor(exp / 1000)}&for=${me()}`; U.links[me() + f.id] = { exp, url: `${base}&signature=${hmac(SECRET.app, base)}` }; return [200, { data: { url: U.links[me() + f.id].url, expires_in: 300 } }]; });
+const openFile = (f, link) => api("GET", `/files/${f.id}/download`, () => { server.file(f.id); if (link.exp < Date.now()) no(403, "LINK_EXPIRED", "This link has expired. Get a new one.", "این لینک منقضی شده است. لینک تازه بگیرید."); return [200, { file: f.name, "X-Content-Type-Options": "nosniff" }]; }).then(r => r.ok && toast(L("The link is valid. On a real site the download starts now.", "لینک معتبر است. در سایت واقعی دانلود همین حالا شروع می‌شود."), 200));
+
+/* money */
+function topUp() {
+  const pay = { ref: "PAY-" + rid(12), amount: U.amount, paid: false }, d = $("#dPay"), close = () => d.close();
+  api("POST", "/wallet/top-ups", () => { S.payments.push(pay); return [201, { data: { reference: pay.ref } }]; }, { body: { amount: U.amount } }).then(() => {
+    d.replaceChildren(h("h2", { cls: "h2" }, L("Test payment page", "صفحهٔ پرداخت آزمایشی")), h("p", { cls: "muted" }, L("This stands in for the bank gateway. No card is needed and no money moves.", "این صفحه جای درگاه بانکی است. کارت لازم نیست و پولی جابه‌جا نمی‌شود.")), h("p", { cls: "bal" }, money(pay.amount)), h("p", {}, h("code", {}, pay.ref)), h("div", { cls: "row" }, btn(L("Pay", "پرداخت"), () => { close(); hook({ pay }); }, "pri"), btn(L("Go back without paying", "برگشت بدون پرداخت"), () => { close(); toast(L("Not paid. The balance has not changed.", "پرداخت نشد. موجودی تغییری نکرد.")); }))); d.showModal();
+  });
+}
+async function hook({ pay, forged }) {
+  const p = pay ?? { ref: "PAY-FORGED", amount: 9000000 }, raw = JSON.stringify({ id: "evt_" + rid(10).toLowerCase(), type: "payment.succeeded", reference: p.ref, amount: p.amount }), t = Math.floor(Date.now() / 1000), ev = { raw, t }, sig = forged ? sha("a guess") : hmac(SECRET.pay, `${t}.${raw}`);
+  const r = await api("POST", "/webhooks/payments", () => server.webhook(ev, sig), { body: { ...JSON.parse(raw), "X-Signature": sig.slice(0, 16) + "…" }, key: JSON.parse(raw).id });
+  if (r.ok) { S.lastHook = { ev, sig }; save(); toast(L(`${money(p.amount)} was added.`, `${money(p.amount)} اضافه شد.`), 200); }
+}
+async function replay() {
+  if (!S.lastHook) { toast(L("Make one test payment first.", "اول یک پرداخت آزمایشی انجام بدهید."), null, [L("Top up", "افزایش موجودی"), topUp]); return; }
+  const { ev, sig } = S.lastHook, r = await api("POST", "/webhooks/payments", () => server.webhook(ev, sig), { body: JSON.parse(ev.raw), key: JSON.parse(ev.raw).id });
+  if (r.ok) toast(L("duplicate_ignored: received again, balance unchanged.", "خبر تکراری بود؛ پذیرفته شد و موجودی تغییر نکرد."), 200);
+}
+const overdraft = () => api("POST", "/bookings", () => no(402, "INSUFFICIENT_FUNDS", "Your wallet balance is not enough for this session.", "موجودی کیف پول برای این جلسه کافی نیست.", { balance: balance(), needed: balance() + 850000, shortfall: 850000 }), { key: rid(24), body: { slot_id: "sample", expected_price: balance() + 850000 } });
+function exportCsv() { const rows = [["time_utc", "type", "amount_toman", "balance_after", "reference", "idempotency_key", "note"], ...S.ledger.map(x => [new Date(x.at).toISOString(), x.type, x.amount, x.after, x.ref, x.key, ""])]; rows.at(-1)[6] = '=HYPERLINK("https://example.com")'; download("ledger.csv", "text/csv;charset=utf-8", "\ufeff" + rows.map(r => r.map(v => typeof v === "number" ? String(v) : CSV(v)).join(",")).join("\r\n")); toast(L("Saved. The last row holds a dangerous formula that opens as plain text.", "ذخیره شد. ردیف آخر یک فرمول خطرناک دارد که فقط به‌صورت متن باز می‌شود.")); }
+
+/* ---------- drawers ---------- */
+const drawer = (d, title, kids, extra) => d.replaceChildren(h("div", { cls: "dh" }, h("h2", { id: d.id + "-t" }, title), extra, h("button", { type: "button", cls: "ib", "aria-label": L("Close", "بستن"), onclick: () => d.close() }, icon("x"))), ...kids);
+const openDrawer = (id, draw) => { const d = $(id); d.setAttribute("aria-labelledby", d.id + "-t"); draw(); if (!d.open) d.showModal(); };
+const tabs = (label, cur, list, on) => h("div", { cls: "tabs", role: "tablist", "aria-label": label, onkeydown: e => { const i = list.findIndex(x => x[0] === cur), st = { ArrowRight: fa() ? -1 : 1, ArrowLeft: fa() ? 1 : -1 }[e.key]; if (st) { e.preventDefault(); const id = list[(i + st + list.length) % list.length][0]; on(id); $("#tb-" + id)?.focus(); } } }, list.map(([id, t]) => h("button", { type: "button", role: "tab", id: "tb-" + id, "aria-selected": String(id === cur), tabindex: id === cur ? 0 : -1, onclick: () => on(id) }, t)));
+function drawNotes() {
+  const list = S.notes.filter(x => U.filter === "all" || x.kind === U.filter);
+  drawer($("#dNote"), L("Notifications", "اعلان‌ها"), [tabs(L("Filter", "فیلتر"), U.filter, [["all", L("All", "همه")], ["booking", L("Bookings", "رزروها")], ["payment", L("Payments", "پرداخت‌ها")], ["system", L("System", "سامانه")]], v => { U.filter = v; drawNotes(); }), h("div", { cls: "db" }, h("div", {}, btn(L("Mark all as read", "همه خوانده شد"), () => { S.notes.forEach(x => x.read = true); save(); render(); })), list.length ? h("ul", { cls: "list" }, list.map(x => h("li", {}, h("div", { cls: "g" }, h("b", {}, T(x.x)), h("span", {}, when(x.at))), !x.read && tag(L("New", "تازه"), "teal"), btn(L("Open", "دیدن"), () => { x.read = true; save(); $("#dNote").close(); go(x.view); })))) : h("p", { cls: "empty" }, L("Nothing here.", "چیزی نیست.")))]);
+}
+function assistant(course) { if (course) U.aiCourse = course; openDrawer("#dAi", drawAi); }
+function words(t) { const stop = new Set("a an and are about can do does for how i in is it of on or the this to we what when why with you از است این آن با برای به تا چه چرا چطور چیست در را که می و یک یا".split(" ")); return [...new Set((t.toLowerCase().replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/\u200c/g, " ").match(/[\p{L}\p{N}]+/gu) || []).filter(x => !stop.has(x)))]; }
+function drawAi() {
+  const les = LESSONS[U.aiCourse], at = t => tag(L("at ", "دقیقهٔ ") + mmss(t * 1000), "teal num");
+  const body = { summary: () => [h("h3", {}, T(les.t)), h("ul", { cls: "list" }, les.seg.map(([t, , x]) => h("li", {}, h("span", { cls: "g" }, T(x)), at(t)))), h("p", { cls: "small muted" }, L("Key words: ", "کلمه‌های کلیدی: ") + les.seg.map(x => T(x[1])).join(L(", ", "، ")))],
+    quiz: () => les.seg.slice(0, 3).map(([t, term, x], i) => { const others = les.seg.map(q => T(q[1])).filter(q => q !== T(term)), opts = [...others.slice(i), ...others.slice(0, i)].slice(0, 3); opts.splice(i % 4, 0, T(term)); const k = U.aiCourse + i, got = U.quiz[k], re = new RegExp(T(term).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"); return h("div", { cls: "quiz stack", style: "gap:8px" }, h("h3", {}, `${n(i + 1)}${L(". ", ") ")}${T(x).replace(re, "ـــــ")}`), opts.map((o, j) => h("button", { type: "button", cls: got == null ? "" : j === i % 4 ? "right" : j === got ? "wrong" : "", disabled: got != null, onclick: () => { U.quiz[k] = j; drawAi(); } }, o)), got != null && h("div", { cls: "row", role: "status" }, h("b", {}, got === i % 4 ? L("Correct", "درست") : L("Not quite", "درست نبود")), at(t))); }).concat(Object.keys(U.quiz).some(k => k.startsWith(U.aiCourse)) ? [h("div", {}, btn(L("Start again", "از اول"), () => { U.quiz = {}; drawAi(); }))] : []),
+    ask: () => [h("div", { cls: "stack", "aria-live": "polite" }, U.asks.filter(q => q.c === U.aiCourse).map(q => [h("p", { cls: "said me" }, q.q), h("div", { cls: "said stack", style: "gap:8px" }, h("p", {}, q.hit ? T(q.hit[2]) : L("The lessons of this course do not cover that, so there is no answer to give.", "درس‌های این دوره به این موضوع نپرداخته‌اند؛ پس پاسخی ندارم.")), q.hit && h("div", { cls: "row" }, h("span", { cls: "small muted" }, T(les.t)), at(q.hit[0])))])), h("form", { cls: "row", onsubmit: e => { e.preventDefault(); const f = e.target.elements.q; if (f.value.trim().length > 2) { ask(f.value.trim()); f.value = ""; } } }, h("input", { cls: "in", name: "q", id: "ai-q", maxlength: 300, autocomplete: "off", style: "flex:1 1 220px;width:auto", "aria-label": L("Your question", "پرسش شما"), placeholder: L("Ask about this lesson", "دربارهٔ این درس بپرسید") }), h("button", { cls: "btn pri" }, L("Ask", "بپرس"))), h("div", { cls: "chips" }, [L(`What is the ${les.seg[0][1][0]}?`, `${les.seg[0][1][1]} چیست؟`), L("What will the weather be tomorrow?", "هوای فردا چطور است؟")].map(q => h("button", { type: "button", cls: "chip", onclick: () => ask(q) }, q)))] }[U.ai]();
+  drawer($("#dAi"), L("Teaching assistant", "دستیار آموزشی"), [tabs(L("Assistant", "دستیار"), U.ai, [["summary", L("Summary", "خلاصه")], ["quiz", L("Quiz", "آزمون")], ["ask", L("Ask", "پرسش")]], v => { U.ai = v; drawAi(); }), h("div", { cls: "db" }, h("label", { cls: "f" }, L("Course", "دوره"), h("select", { cls: "in", onchange: e => { U.aiCourse = e.target.value; drawAi(); } }, Object.keys(COURSES).map(c => h("option", { value: c, selected: c === U.aiCourse }, T(COURSES[c].t))))), ...body, h("p", { cls: "small muted" }, L("No AI model is connected here. Built-in rules answer from the lesson text; the Laravel service can use a model and falls back to these rules. ", "اینجا مدل هوش مصنوعی وصل نیست. قوانین ساده از متن درس پاسخ می‌دهند؛ سرویس لاراول می‌تواند به مدل وصل شود و اگر مدل پاسخ نداد، به همین قوانین برمی‌گردد. "), codeLink("app/Services/AiTeachingAssistantService.php")))]);
+}
+function ask(q) { const w = words(q), best = LESSONS[U.aiCourse].seg.map(x => [w.filter(y => words(T(x[1]) + " " + T(x[2])).includes(y)).length / (w.length || 1), x]).sort((a, b) => b[0] - a[0])[0]; U.asks.push({ c: U.aiCourse, q, hit: best[0] >= .4 ? best[1] : null }); drawAi(); $("#ai-q")?.focus(); }
+
+const DIFFS = [
+  { t: ["Booking a slot", "رزرو یک ساعت"], w: ["Two requests can both see “free” before either one writes.", "دو درخواست می‌توانند پیش از ثبت، هر دو «آزاد» را ببینند."], f: "app/Services/BookingService.php",
+    a: `// Look first, write later\n$taken = Booking::where('slot_id', $id)\n    ->exists();\n\nif ($taken) {\n    abort(409);\n}\n\n$wallet->decrement('balance', $price);\nBooking::create([...]);`,
+    b: `DB::transaction(function () {\n    // The second request waits here\n    $slot = RowLock::take($slot); // lockForUpdate()\n    $wallet = RowLock::take($wallet);\n\n    $this->assertBookable($slot, $course);\n\n    // unique('active_slot_id') is the second guard\n    $booking = Booking::create([...]);\n    $this->wallets->debit($wallet, ...);\n}, attempts: 3);` },
+  { t: ["Payment notice", "خبر پرداخت"], w: ["Anyone can post this address, and gateways send the same notice twice.", "هر کسی می‌تواند به این آدرس درخواست بفرستد و درگاه‌ها هم گاهی یک خبر را دو بار می‌فرستند."], f: "app/Services/PaymentWebhookService.php",
+    a: `$user = User::find($request->user_id);\n\n$user->balance += $request->amount;\n$user->save();\n\nreturn 'ok';`,
+    b: `if (! hash_equals($expected, $signature)) {\n    throw new ApiException('SIGNATURE_INVALID', ...);\n}\n\n$isNew = DB::table('payment_webhooks')\n    ->insertOrIgnore(['idempotency_key' => $id]);\n\nif ($isNew === 0) {\n    return 'duplicate_ignored';\n}\n\n$this->settlement->settle($payment);` },
+  { t: ["Course file", "فایل دوره"], w: ["A public address is shared once and then open to everybody.", "آدرس عمومی یک بار پخش می‌شود و بعد برای همه باز است."], f: "app/Services/CourseMediaService.php",
+    a: `// public/uploads/lesson-4.mp4\n$name = $file->getClientOriginalName();\n$file->move(public_path('uploads'), $name);\n\nreturn asset('uploads/'.$name);`,
+    b: `Gate::authorize('view', $file);\n\nreturn URL::temporarySignedRoute(\n    'files.download',\n    now()->addMinutes(5),\n    ['file' => $file->uuid, 'for' => $user->id],\n);` },
+  { t: ["Sending SMS", "ارسال پیامک"], w: ["The visitor waits for the gateway, and one error loses the message.", "کاربر منتظر درگاه می‌ماند و با یک خطا پیام از دست می‌رود."], f: "app/Jobs/SendSessionReminderJob.php",
+    a: `// Inside the booking request\nHttp::get("https://sms.example/send", [\n    'to' => $user->phone,\n    'text' => $message,\n]);\n\nreturn back();`,
+    b: `public int $tries = 5;\n\npublic function backoff(): array\n{\n    return [30, 120, 600, 1800];\n}\n\n// Skips cancelled sessions, then sends\n// an approved pattern on the service line\n$id = $sms->send($notification);` },
+];
+function paint(code) { // tiny highlighter that only creates text nodes
+  const out = [], re = /(\/\/.*)|('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*")|(\$\w+)|\b(return|if|throw|new|public|function|int|array|use)\b/g; let at = 0;
+  for (const m of code.matchAll(re)) { out.push(code.slice(at, m.index), h("span", { cls: m[1] ? "c" : m[2] ? "s" : m[3] ? "v" : "k" }, m[0])); at = m.index + m[0].length; }
+  return h("pre", { dir: "ltr", tabindex: 0 }, h("code", {}, out, code.slice(at)));
+}
+const vitals = { lcp: 0, cls: 0 };
+try { new PerformanceObserver(l => { vitals.lcp = l.getEntries().at(-1).startTime; }).observe({ type: "largest-contentful-paint", buffered: true }); new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) vitals.cls += e.value; }).observe({ type: "layout-shift", buffered: true }); } catch { /* not available in every browser */ }
+const DRILLS = { 409: () => { $("#dInsp").close(); go("calendar"); race(); }, 422: danger, 429: slowDown, 402: overdraft, 403: () => api("GET", "/bookings/CL-SOMEBODY", () => no(403, "FORBIDDEN", "This session belongs to somebody else.", "این جلسه مربوط به شخص دیگری است.")), 503: () => api("POST", "/bookings/CL-SAMPLE/join", () => no(503, "CLASSROOM_UNAVAILABLE", "The classroom server is busy. Your place is safe; please try again in a moment.", "سرور کلاس شلوغ است. جای شما محفوظ است؛ چند لحظهٔ دیگر دوباره امتحان کنید.", { retry_after: 30 })) };
+function drawInsp() {
+  const C = [["ok", L("Checked here", "بررسی زنده")], ["teal", L("In the code", "در کد")], ["warn", L("On the server", "روی سرور")]];
+  const outside = performance.getEntriesByType("resource").filter(e => !e.name.startsWith(location.origin) && !/^(data|blob|file):/.test(e.name)).length, nameless = $$("button,a[href],input,select").filter(e => e.checkVisibility() && !(e.getAttribute("aria-label") || e.textContent.trim() || e.labels?.length)).length;
+  const views = {
+    log: () => [h("p", { cls: "muted" }, L("Requests this page would send, with the routes, rules, and codes of the Laravel API. They are simulated in your browser.", "درخواست‌هایی که این صفحه می‌فرستد، با همان مسیرها، قوانین و کدهای API لاراول. همه در مرورگر شما شبیه‌سازی می‌شوند.")), h("div", { cls: "chips", role: "group", "aria-label": L("Test an error", "امتحان یک خطا") }, Object.entries({ 402: L("Low balance", "کمبود موجودی"), 403: L("No permission", "بدون دسترسی"), 409: L("Same time", "زمان تکراری"), 422: L("Bad file", "فایل نامجاز"), 429: L("Too fast", "بیش از حد سریع"), 503: L("Class busy", "کلاس شلوغ") }).map(([c, t]) => h("button", { type: "button", cls: "chip", onclick: DRILLS[c] }, digits(c), " ", t))), S.log.length ? S.log.map(e => h("details", { cls: "log" }, h("summary", {}, h("b", {}, e.m), h("span", {}, e.p), tag(e.st, "mono " + (e.st < 300 ? "ok" : e.st < 500 ? "warn" : "bad")), h("span", { cls: "muted" }, e.ms + " ms")), h("pre", { dir: "ltr", tabindex: 0 }, JSON.stringify({ at: new Date(e.at).toISOString(), requestId: e.rid, ...(e.key && { idempotencyKey: e.key }), request: e.body ?? null, response: e.res }, null, 2)))) : h("p", { cls: "empty" }, L("No requests yet. Book a session or test an error above.", "هنوز درخواستی نیست. یک جلسه رزرو کنید یا یکی از خطاهای بالا را امتحان کنید."))],
+    diff: () => { const d = DIFFS[U.diff]; return [h("div", { cls: "chips" }, DIFFS.map((x, i) => h("button", { type: "button", cls: "chip", "aria-pressed": String(i === U.diff), onclick: () => { U.diff = i; drawInsp(); } }, T(x.t)))), h("p", {}, T(d.w)), h("div", { cls: "diff" }, h("figure", {}, h("figcaption", {}, L("The common way", "روش رایج و ناامن")), paint(d.a)), h("figure", {}, h("figcaption", {}, L("In this project", "روش این پروژه")), paint(d.b))), h("p", { cls: "small muted" }, L("Shortened for reading. ", "برای خواناتر شدن کوتاه شده است. "), codeLink(d.f, L("See the full file", "دیدن فایل کامل")))]; },
+    check: () => [h("ul", { cls: "check" }, [
+      [0, L("Nothing is loaded from other sites", "هیچ چیز از سایت دیگری بارگذاری نمی‌شود"), L(`${n(outside)} outside requests. The page policy also blocks sending data anywhere.`, `${n(outside)} درخواست خارجی. سیاست امنیتی صفحه، ارسال داده به بیرون را هم می‌بندد.`)],
+      [0, L("Every control has a name for screen readers", "هر دکمه برای صفحه‌خوان نام دارد"), L(`${n(nameless)} without a name on this page.`, `${n(nameless)} مورد بدون نام در این صفحه.`)],
+      [0, L("Loading speed in your browser", "سرعت بارگذاری در مرورگر شما"), vitals.lcp ? L(`Main content after ${n(vitals.lcp / 1000, { maximumFractionDigits: 2 })} s, layout movement ${n(vitals.cls, { maximumFractionDigits: 3 })}.`, `نمایش محتوای اصلی پس از ${n(vitals.lcp / 1000, { maximumFractionDigits: 2 })} ثانیه، جابه‌جایی چیدمان ${n(vitals.cls, { maximumFractionDigits: 3 })}.`) : L("This browser does not report it.", "این مرورگر آن را گزارش نمی‌کند.")],
+      [0, L("Typed text is never run as code", "متن کاربر هرگز به‌عنوان کد اجرا نمی‌شود"), L("The page builds text nodes only. CSV cells that start a formula are made harmless.", "صفحه فقط گره متنی می‌سازد. خانه‌های CSV که با فرمول شروع شوند بی‌خطر می‌شوند.")],
+      [1, L("People see only what is theirs", "هر کس فقط اطلاعات خودش را می‌بیند"), L("Changing a code in the address gives 403.", "با عوض کردن کد در آدرس، پاسخ ۴۰۳ می‌آید."), "app/Policies/BookingPolicy.php"],
+      [1, L("Sign-in cookies and form protection", "کوکی ورود و محافظت فرم‌ها"), L("Cookie session with CSRF protection, and five sign-in attempts a minute.", "نشست کوکی با محافظت CSRF و حداکثر پنج تلاش ورود در دقیقه."), "bootstrap/app.php"],
+      [1, L("Files are checked by content", "فایل با محتوایش بررسی می‌شود"), L("Allowed types, blocked double extensions, and the first bytes of the file.", "انواع مجاز، رد پسوند دوتایی و بررسی بایت‌های ابتدای فایل."), "app/Services/CourseMediaService.php"],
+      [1, L("Notices must be signed", "خبرها باید امضا داشته باشند"), L("HMAC for payments and a signed token for recordings.", "امضای HMAC برای پرداخت و توکن امضاشده برای ضبط کلاس."), "app/Services/PaymentWebhookService.php"],
+      [1, L("The ledger cannot be edited", "دفتر مالی قابل ویرایش نیست"), L("Database triggers refuse changes, and a nightly check recalculates every balance.", "پایگاه داده تغییر را رد می‌کند و هر شب همهٔ موجودی‌ها دوباره محاسبه می‌شوند."), "app/Services/WalletService.php"],
+      [1, L("No hidden slow queries", "بدون کوئری‌های کند پنهان"), L("A forgotten eager load (N+1) is an error during development.", "بارگذاری فراموش‌شده (N+1) هنگام توسعه خطا می‌دهد."), "app/Providers/AppServiceProvider.php"],
+      [2, L("Staging, backups, separate queues", "نسخهٔ آزمایشی، پشتیبان و صف جدا"), L("Written as a step-by-step guide. They need a real server, so they do not run in this demo.", "به‌صورت راهنمای مرحله‌به‌مرحله نوشته شده‌اند. به سرور واقعی نیاز دارند و در این دمو اجرا نمی‌شوند."), "../docs/takeover.md"],
+    ].map(([k, t, d, f]) => h("li", {}, icon("check"), h("b", {}, t), tag(C[k][1], C[k][0]), h("p", {}, d, f && [" ", codeLink(f, L("File", "فایل"))])))), h("p", { cls: "small muted" }, L("This list explains the design. It is not a certificate, and no outside security audit has been done.", "این فهرست طراحی را توضیح می‌دهد. گواهی رسمی نیست و ممیزی امنیتی بیرونی انجام نشده است."))],
+    arch: () => [[L("Why the classroom has its own server", "چرا کلاس آنلاین سرور جدا دارد"), L("The official guide asks for a clean, dedicated Ubuntu 22.04 server with 8 cores, 16 GB of memory, and ports 80 and 443 free. Live video also uses the network in bursts. On a separate server, a full class cannot slow down payments.", "راهنمای رسمی یک سرور اوبونتو ۲۲.۰۴ تمیز و اختصاصی با ۸ هسته، ۱۶ گیگابایت حافظه و پورت‌های آزاد ۸۰ و ۴۴۳ می‌خواهد. ویدئوی زنده هم شبکه را یک‌باره پر می‌کند. با سرور جدا، کلاس شلوغ پرداخت‌ها را کند نمی‌کند.")], [L("Why staging comes before the live site", "چرا اول نسخهٔ آزمایشی"), L("A mistake in a booking or payment touches real people. Staging has the same code and server settings with test payment and SMS keys, so mistakes are found there.", "خطا در رزرو یا پرداخت به آدم‌های واقعی آسیب می‌زند. نسخهٔ آزمایشی همان کد و تنظیمات را با پرداخت و پیامک تستی دارد تا خطا آنجا پیدا شود.")], [L("Why messages wait in a table", "چرا پیام‌ها اول در جدول ثبت می‌شوند"), L("Reminders are saved together with the booking. If the booking fails, no message exists. If the class moves, its reminders move too.", "یادآوری‌ها همراه رزرو ذخیره می‌شوند. اگر رزرو ثبت نشود، پیامی هم نیست. اگر کلاس جابه‌جا شود، یادآوری‌هایش هم جابه‌جا می‌شوند.")], [L("Iranian payment gateways", "درگاه‌های پرداخت ایرانی"), L("Most send the buyer’s browser back instead of posting a notice. That address can be typed by anybody, so the server always asks the gateway before adding money.", "بیشترشان به‌جای ارسال خبر، مرورگر خریدار را به سایت برمی‌گردانند. آن آدرس را هر کسی می‌تواند بنویسد؛ پس سرور پیش از افزایش موجودی همیشه از خود درگاه می‌پرسد.")]].map(([a, b]) => h("section", {}, h("h3", {}, a), h("p", { cls: "muted" }, b))).concat(h("div", { cls: "row" }, h("a", { cls: "btn pri", href: REPO + "/tree/main/backend-laravel", target: "_blank", rel: "noopener" }, L("Laravel code", "کد لاراول")), codeLink("app/Services/ZarinpalGateway.php", L("Gateway check", "کد تأیید درگاه")))),
+  };
+  drawer($("#dInsp"), L("System and security", "سیستم و امنیت"), [tabs(L("Inspector", "بازرس"), U.insp, [["log", L("Requests", "درخواست‌ها")], ["diff", L("Before and after", "قبل و بعد کد")], ["check", L("Checklist", "چک‌لیست")], ["arch", L("Design notes", "دلیل طراحی")]], v => { U.insp = v; drawInsp(); }), h("div", { cls: "db" }, views[U.insp]())]);
+}
+
+/* ---------- command palette ---------- */
+function palette() {
+  const d = $("#dPal"), close = f => () => { d.close(); f(); };
+  const all = [...VIEWS.map(v => [T(v[2]), L("Page", "صفحه"), () => go(v[0], true)]), [L("Teaching assistant", "دستیار آموزشی"), "", () => assistant()], ...[["student", L("Student", "هنرجو")], ["instructor", L("Instructor", "مدرس")], ["admin", L("School office", "دفتر آموزش")]].map(([r, t]) => [L("Act as: ", "نقش: ") + t, L("Role", "نقش"), () => setRole(r)]), [L("Send two bookings at once", "ارسال دو رزرو هم‌زمان"), digits(409), DRILLS[409]], [L("Upload shell.php", "بارگذاری shell.php"), digits(422), danger], [L("Repeat the last payment notice", "تکرار خبر آخرین پرداخت"), digits(200), replay], [L("Book above the balance", "رزرو بیشتر از موجودی"), digits(402), overdraft], [L("Fill the classroom server", "پر کردن سرور کلاس"), digits(503), () => { go("classroom"); node.over = true; const b = S.bookings.find(joinable); b ? enter(b.code) : render(); }], [L("Inspector", "سیستم و امنیت"), "", inspect], [L("Light or dark theme", "تم روشن یا تیره"), "", theme], [fa() ? "English" : "فارسی", L("Language", "زبان"), () => setLang(fa() ? "en" : "fa")], [L("Start the tour", "شروع گشت"), "", () => tour(0)], [L("Reset demo data", "ساخت دوبارهٔ داده‌ها"), "", reset]];
+  let at = 0, list = all; const ul = h("ul", { role: "listbox", id: "pal-l", "aria-label": L("Commands", "فرمان‌ها") }), input = h("input", { type: "text", role: "combobox", "aria-expanded": "true", "aria-controls": "pal-l", "aria-label": L("Search pages and commands", "جستجوی صفحه و فرمان"), placeholder: L("Search pages and commands", "جستجوی صفحه و فرمان"), autocomplete: "off", oninput: () => { const q = input.value.trim().toLowerCase(); list = all.filter(x => (x[0] + x[1]).toLowerCase().includes(q)); at = 0; draw(); }, onkeydown: e => { if (["ArrowDown", "ArrowUp"].includes(e.key)) { e.preventDefault(); at = (at + (e.key === "ArrowDown" ? 1 : -1) + list.length) % (list.length || 1); draw(); } else if (e.key === "Enter" && list[at]) { e.preventDefault(); close(list[at][2])(); } } });
+  const draw = () => { ul.replaceChildren(...list.map((x, i) => h("li", { role: "option", id: "pal-" + i, "aria-selected": String(i === at), onclick: close(x[2]) }, h("span", {}, x[0]), h("span", {}, x[1]))), ...(list.length ? [] : [h("li", {}, L("Nothing found.", "چیزی پیدا نشد."))])); input.setAttribute("aria-activedescendant", list.length ? "pal-" + at : ""); ul.children[at]?.scrollIntoView({ block: "nearest" }); };
+  d.replaceChildren(input, ul); draw(); if (!d.open) d.showModal(); input.focus();
+}
+
+/* ---------- tour ---------- */
+let tourAt = -1;
+function endTour() { $(".tour")?.remove(); $$(".lit").forEach(x => x.classList.remove("lit")); tourAt = -1; if (!P.toured) { P.toured = true; savePrefs(); render(); } }
+function tour(i) {
+  const steps = [
+    ["overview", () => $$(".roles").find(x => x.checkVisibility()), L("Three roles, three sets of rights", "سه نقش با سه سطح دسترسی"), L("Switch between student, instructor, and school office. Buttons, prices, and permissions change with the role.", "بین هنرجو، مدرس و دفتر آموزش جابه‌جا شوید. دکمه‌ها، مبلغ‌ها و دسترسی‌ها با نقش عوض می‌شوند.")],
+    ["calendar", () => $("#race"), L("No double booking", "بدون رزرو تکراری"), L("Two students ask for the same time. One is booked, and the other is refused before paying. Press the button and watch.", "دو هنرجو یک زمان را می‌خواهند. یکی رزرو می‌شود و دیگری پیش از پرداخت جواب رد می‌گیرد. دکمه را بزنید و ببینید.")],
+    ["classroom", () => $("#fit"), L("Classes on the school’s own server", "کلاس روی سرور خود آموزشگاه"), L("Enter a class with a signed address, and check here whether your server is strong enough.", "با آدرس امضاشده وارد کلاس شوید و همین‌جا ببینید سرورتان کافی است یا نه.")],
+    [null, () => $("#insp"), L("Look behind the page", "پشت صحنه را ببینید"), L("Every request, the reason for each error, and the Laravel code before and after.", "همهٔ درخواست‌ها، دلیل هر خطا و کد لاراول، قبل و بعد از اصلاح.")],
+  ];
+  $(".tour")?.remove(); $$(".lit").forEach(x => x.classList.remove("lit")); if (i < 0 || i >= steps.length) return endTour();
+  tourAt = i; const [v, find, title, text] = steps[i]; if (v && view !== v) go(v); const el = find(); el?.scrollIntoView({ block: "center", behavior: "instant" }); overlap(); if (el?.id === "insp") el.classList.remove("away"); el?.classList.add("lit");
+  const box = h("div", { cls: "tour", role: "dialog", "aria-labelledby": "tour-t", tabindex: -1 }, h("span", { cls: "small muted" }, L(`Step ${n(i + 1)} of ${n(steps.length)}`, `مرحلهٔ ${n(i + 1)} از ${n(steps.length)}`)), h("h3", { id: "tour-t" }, title), h("p", {}, text), h("div", { cls: "row" }, btn(i === steps.length - 1 ? L("Done", "تمام") : L("Next", "بعدی"), () => tour(i + 1), "pri"), i > 0 && btn(L("Back", "قبلی"), () => tour(i - 1)), btn(L("Close", "بستن"), endTour)));
+  document.body.append(box); const r = el?.getBoundingClientRect() ?? { left: 20, right: 60, top: 80, bottom: 120 }, w = box.offsetWidth, ht = box.offsetHeight, below = r.bottom + 14 + ht < innerHeight, above = r.top - 14 - ht > 0;
+  box.style.top = (below ? r.bottom + 14 : above ? r.top - 14 - ht : innerHeight - ht - 12) + "px"; box.style.left = Math.min(innerWidth - w - 12, Math.max(12, (r.left + r.right) / 2 - w / 2)) + "px"; box.focus({ preventScroll: true });
+}
+
+/* ---------- frame ---------- */
+const inspect = () => openDrawer("#dInsp", drawInsp);
+function theme() { P.theme = root.dataset.theme = P.theme === "dark" ? "light" : "dark"; savePrefs(); $("meta[name=theme-color]").content = P.theme === "dark" ? "#0F1419" : "#FAF9F6"; render(); }
+function setLang(l) { P.lang = l; root.lang = l; root.dir = l === "fa" ? "rtl" : "ltr"; U.sel = null; savePrefs(); const u = new URL(location.href); l === "fa" ? u.searchParams.set("lang", "fa") : u.searchParams.delete("lang"); try { history.replaceState(null, "", u); } catch { /* opened as a file */ } render(); }
+function reset() { localStorage.removeItem(KEY); Object.assign(U, { sel: null, move: null, race: null, room: null, rec: false, ups: [], links: {}, asks: [], quiz: {} }); node.over = false; load(); render(); toast(L("Fresh sample data is ready.", "داده‌های نمونه از نو ساخته شد.")); }
+function overlap() { // the floating button steps aside when it would cover something you can press
+  const b = $("#insp"), r = b.getBoundingClientRect(); if ($(".tour")) return b.classList.remove("away");
+  b.classList.toggle("away", $$("main :is(a,button,input,select,summary)").some(e => { const q = e.getBoundingClientRect(); return q.width && q.left < r.right + 4 && q.right > r.left - 4 && q.top < innerHeight - 8 && q.bottom > innerHeight - 62; }));
+}
+let live = 0;
+function render() {
+  const main = $("#main"), act = document.activeElement, keep = act && act !== document.body && act.closest("#main,#side,#top,#mob"), path = [];
+  if (keep) for (let e = act; e !== keep; e = e.parentElement) path.unshift([...e.parentElement.children].indexOf(e));
+  const roles = () => h("div", { cls: "roles", role: "group", "aria-label": L("Act as", "نقش شما") }, h("span", { cls: "cap" }, L("See it as", "از نگاه")), [["student", "sara", L("Student", "هنرجو")], ["instructor", "nima", L("Instructor", "مدرس")], ["admin", "ops", L("School office", "دفتر آموزش")]].map(([r, p, t]) => h("button", { type: "button", "aria-pressed": String(P.role === r), onclick: () => setRole(r, true) }, avatar(p), h("span", {}, h("b", {}, t), r !== "admin" && h("span", {}, who(p))))));
+  const nav = () => h("nav", { cls: "nav", "aria-label": L("Pages", "صفحه‌ها") }, VIEWS.map(([id, ic, t]) => h("button", { type: "button", "aria-current": id === view && "page", onclick: () => go(id) }, icon(ic), T(t))));
+  const brand = () => h("a", { cls: "brand", href: "#overview", "aria-label": "CadenceLearn", onclick: e => { e.preventDefault(); go("overview"); } }, mark(), h("span", {}, "CadenceLearn")), unread = S.notes.filter(x => !x.read).length;
+  $("#side").replaceChildren(brand(), roles(), nav(), h("footer", {}, h("span", {}, L("Demo with sample data. The server is simulated in your browser.", "دمو با دادهٔ نمونه. سرور در مرورگر شما شبیه‌سازی می‌شود.")), h("a", { href: REPO, target: "_blank", rel: "noopener" }, L("Laravel code on GitHub", "کد لاراول در گیت‌هاب")), h("button", { type: "button", style: "text-decoration:underline;text-underline-offset:3px;min-height:32px", onclick: reset }, L("Reset demo data", "ساخت دوبارهٔ داده‌ها"))));
+  $("#top").replaceChildren(brand(), h("h1", {}, T(VIEWS.find(v => v[0] === view)[2])),
+    h("button", { type: "button", cls: "ib tr", onclick: () => tour(0), "aria-label": L("Tour", "گشت") }, icon("tour"), h("span", { cls: "t-lab" }, L("Tour", "گشت"))), h("button", { type: "button", cls: "ib tr", onclick: () => assistant(), "aria-label": L("Assistant", "دستیار") }, icon("ai"), h("span", { cls: "t-lab" }, L("Assistant", "دستیار"))),
+    h("button", { type: "button", cls: "ib", onclick: palette, "aria-label": L("Search and commands (Ctrl K)", "جستجو و فرمان‌ها (Ctrl K)") }, icon("search")), h("button", { type: "button", cls: "ib", onclick: () => openDrawer("#dNote", drawNotes), "aria-label": L(`Notifications, ${unread} new`, `اعلان‌ها، ${n(unread)} تازه`) }, icon("bell"), unread > 0 && h("span", { cls: "dot" }, n(unread))), h("button", { type: "button", cls: "ib", onclick: theme, "aria-label": L("Light or dark theme", "تم روشن یا تیره") }, icon("theme")),
+    h("div", { cls: "seg", role: "group", "aria-label": L("Language", "زبان") }, [["en", "EN", "English"], ["fa", "FA", "فارسی"]].map(([l, t, full]) => h("button", { type: "button", "aria-pressed": String(P.lang === l), "aria-label": `${t}, ${full}`, onclick: () => setLang(l) }, t))));
+  const scroll = $("#mob .nav")?.scrollLeft ?? 0; $("#mob").replaceChildren(roles(), nav()); const mn = $("#mob .nav"); if (live !== view) $("[aria-current]", mn)?.scrollIntoView({ inline: "center", block: "nearest" }); else mn.scrollLeft = scroll; live = view;
+  main.replaceChildren(...V[view]().filter(Boolean)); $("#skip").textContent = L("Skip to content", "رفتن به محتوا"); $("#insp").setAttribute("aria-label", L("Open the system and security inspector", "باز کردن بخش سیستم و امنیت"));
+  document.title = fa() ? `CadenceLearn | ${T(VIEWS.find(v => v[0] === view)[2])}، پلتفرم آموزشی لاراول` : view === "overview" ? "CadenceLearn | Live education platform in Laravel" : `${T(VIEWS.find(v => v[0] === view)[2])} | CadenceLearn`;
+  if (keep && !document.contains(act)) { let e = keep; for (const i of path) e = e?.children[i]; if (e?.tagName === act.tagName) e.focus({ preventScroll: true }); }
+  if ($("#dNote").open) drawNotes(); if ($("#dInsp").open && U.insp === "log") drawInsp();
+  overlap();
+}
+$("#insp").addEventListener("click", inspect);
+for (const d of $$("dialog")) d.addEventListener("click", e => { if (e.target === d) { const r = d.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close(); } });
+addEventListener("scroll", () => requestAnimationFrame(overlap), { passive: true }); addEventListener("resize", overlap);
+addEventListener("hashchange", () => { const v = location.hash.slice(1); if (v !== view && VIEWS.some(x => x[0] === v)) go(v); });
+addEventListener("keydown", e => { if ((e.metaKey || e.ctrlKey) && e.code === "KeyK") { e.preventDefault(); palette(); } else if (tourAt >= 0 && !$("dialog[open]")) { if (e.key === "Escape") endTour(); else if (e.key === "ArrowRight") tour(tourAt + (fa() ? -1 : 1)); else if (e.key === "ArrowLeft") tour(tourAt + (fa() ? 1 : -1)); } });
+setInterval(() => { for (const x of $$("[data-exp]")) { const left = +x.dataset.exp - Date.now(); if (left <= 0) { render(); break; } x.textContent = mmss(left); } }, 1000);
+load(); render();
+</script>
+</body>
+</html>
